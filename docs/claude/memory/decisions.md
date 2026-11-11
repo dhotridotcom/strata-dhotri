@@ -1,0 +1,14 @@
+# Decision Index
+
+<!-- Settled decisions only: Accepted, Rejected or Superseded. -->
+
+| ID | Status | Decision | Authority / Reference | Short rationale |
+|---|---|---|---|---|
+| D-001 | Accepted | First vertical slice = FX forward/swap PV on built-in example data (Discovery candidate 2) | User, 2026-11-11 | Small, low numeric risk; proves transport and contract before calibration/market-data questions |
+| D-002 | Accepted | Gate 1 Discovery approved; proceed to Service Architecture | User, 2026-11-11 | |
+| D-003 | Accepted | Transport: HTTP + JSON | User, 2026-11-11 (PD-001 A) | Broadest client/MCP compatibility; gRPC not precluded later |
+| D-004 | Accepted | Runtime/framework: Spring Boot (service module targets Java 17; existing modules stay release 8) | User, 2026-11-11 (PD-002 C; recommendation was Javalin) | User preference for ecosystem |
+| D-005 | Accepted | Contract numbers: accept decimal string or JSON number on input; return decimal strings | User, 2026-11-11 (PD-003 C) | Client convenience without precision loss on output; engine still `double` |
+| D-006 | Accepted | Service lives in new `modules/service` in the existing reactor | User, 2026-11-11 (PD-004 A) | Reuse build and versioning |
+| D-007 | Accepted | Gate 2 deliverable: ADR 0001 + v1 FX valuation contract (`docs/adr/`) | User, 2026-11-11 (PD-006) | |
+| D-008 | Accepted | Spring Boot 3.5.x line, Java 17 | User, 2026-11-11 (PD-007) | |
