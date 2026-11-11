@@ -5,7 +5,7 @@
   <parent>
     <groupId>com.opengamma</groupId>
     <artifactId>corporate-parent</artifactId>
-    <version>2.9.2</version>
+    <version>3.0.3</version>
     <relativePath />
   </parent>
   <groupId>com.opengamma.strata</groupId>
@@ -768,12 +768,12 @@
     <guava.version>33.4.0-jre</guava.version><!-- didn't want to go beyond v27 but forced to by security https://github.com/google/guava/issues/3320 -->
     <guava-docs.version>26.0-jre</guava-docs.version>
     <jcommander.version>1.78</jcommander.version>
-    <joda-convert.version>2.2.3</joda-convert.version>
+    <joda-convert.version>3.0.1</joda-convert.version>
     <joda-beans.version>2.11.1</joda-beans.version>
     <joda.beans.version>${joda-beans.version}</joda.beans.version>
     <junit5.version>5.11.4</junit5.version>
     <mockito.version>5.24.0</mockito.version>
-    <slf4j.version>1.7.36</slf4j.version>
+    <slf4j.version>2.0.20</slf4j.version>
     <!-- Versions after M3 cause RequireFilesExist to reject relative paths -->
     <extra-enforcer-rules.version>1.2</extra-enforcer-rules.version>
     <maven-enforcer-plugin.version>3.0.0-M3</maven-enforcer-plugin.version>
