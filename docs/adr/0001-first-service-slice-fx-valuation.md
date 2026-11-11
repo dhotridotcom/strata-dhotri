@@ -28,9 +28,9 @@ Strata pricing, calendars and `double` arithmetic are reused unchanged. Payment 
 - Risks to verify at implementation: parent POM enforcer/checkstyle rules vs Spring Boot; Guava and other dependency versions vs Spring Boot management.
 
 ## Implementation notes (2026-11-11)
-- `modules/service` is registered in the root `pom.xml` (not `modules/pom.xml`) because it depends on `strata-examples` for the example market data.
-- `strata-examples` sets `maven.install.skip`/`maven.deploy.skip`, so it is never published. A released `strata-service` could therefore not resolve it. Open issue: replace this dependency before the service is released (PD-011).
-- The inherited checkstyle rule requires an "OpenGamma Inc." copyright header; see PD-012.
+- `modules/service` is registered in the root `pom.xml` (not `modules/pom.xml`) because its tests depend on `strata-examples`.
+- Market data: the 2014-01-22 curve files and the GBP/USD 1.61 rate are copied into `modules/service` (`ExampleFxMarketData`), since `strata-examples` sets `maven.install.skip`/`maven.deploy.skip` and is never published. `strata-examples` remains a **test-scope** dependency so parity tests compare the copy with the original data. (User approval: PD-011.)
+- Copyright header for new or touched files: `Copyright (C) <year> - present by DhotriDotCom Ltd`. The build-config checkstyle rules were copied to `modules/checkstyle/` and the header regex widened to accept this header as well as the inherited OpenGamma one. (User approval: PD-012.)
 
 ## Contract
 See `docs/adr/0001-contract-fx-valuations-v1.md`.

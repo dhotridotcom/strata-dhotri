@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 - present by the strata-dhotri contributors
+ * Copyright (C) 2026 - present by DhotriDotCom Ltd
  *
  * Please see distribution for license.
  */
@@ -49,35 +49,35 @@ public class FxValuationServiceTest {
   private static final LocalDate NEAR = LocalDate.of(2014, 6, 14);
   private static final LocalDate FAR = LocalDate.of(2014, 9, 14);
 
-  private static CalculationRunner runner;
-  private static CalculationRules rules;
-  private static MarketData marketData;
-  private static FxValuationService service;
+  private static CalculationRunner RUNNER;
+  private static CalculationRules RULES;
+  private static MarketData MARKET_DATA;
+  private static FxValuationService SERVICE;
 
   @BeforeAll
   static void setUp() {
-    runner = CalculationRunner.ofMultiThreaded();
+    RUNNER = CalculationRunner.ofMultiThreaded();
     ExampleMarketDataBuilder builder = ExampleMarketData.builder();
-    marketData = builder.buildSnapshot(DATE);
-    rules = CalculationRules.of(StandardComponents.calculationFunctions(), builder.ratesLookup(DATE));
-    service = new FxValuationService(runner, rules, marketData, ReferenceData.standard());
+    MARKET_DATA = builder.buildSnapshot(DATE);
+    RULES = CalculationRules.of(StandardComponents.calculationFunctions(), builder.ratesLookup(DATE));
+    SERVICE = new FxValuationService(RUNNER, RULES, MARKET_DATA, ReferenceData.standard());
   }
 
   @AfterAll
   static void tearDown() {
-    runner.close();
+    RUNNER.close();
   }
 
   //-------------------------------------------------------------------------
   @Test
   void fxSingle_matchesDirectEngineCall() {
     FxSingle fx = FxSingle.of(CurrencyAmount.of(Currency.USD, 16200), CurrencyAmount.of(Currency.GBP, -10000), FAR);
-    var trade = FxSingleTrade.of(TradeInfo.builder().id(StandardId.of("service", "t1")).build(), fx);
-    Results direct = runner.calculate(
-        rules, List.of(trade), List.of(Column.of(Measures.PRESENT_VALUE)), marketData, ReferenceData.standard());
+    var trade = FxSingleTrade.of(TradeInfo.builder().id(StandardId.of("SERVICE", "t1")).build(), fx);
+    Results direct = RUNNER.calculate(
+        RULES, List.of(trade), List.of(Column.of(Measures.PRESENT_VALUE)), MARKET_DATA, ReferenceData.standard());
     CurrencyAmount expected = (CurrencyAmount) direct.get(0, 0).getValue();
 
-    FxValuationResponse response = service.valuate(request(single("t1", "USD", "16200", "GBP", "10000", FAR)));
+    FxValuationResponse response = SERVICE.valuate(request(single("t1", "USD", "16200", "GBP", "10000", FAR)));
 
     var result = response.results().get(0);
     assertThat(result.error()).isNull();
@@ -90,15 +90,15 @@ public class FxValuationServiceTest {
   void fxSwap_matchesDirectEngineCall() {
     FxSingle near = FxSingle.of(CurrencyAmount.of(Currency.USD, 16200), CurrencyAmount.of(Currency.GBP, -10000), NEAR);
     FxSingle far = FxSingle.of(CurrencyAmount.of(Currency.GBP, 10000), CurrencyAmount.of(Currency.USD, -16230), FAR);
-    var trade = FxSwapTrade.of(TradeInfo.builder().id(StandardId.of("service", "s1")).build(), FxSwap.of(near, far));
-    Results direct = runner.calculate(
-        rules, List.of(trade), List.of(Column.of(Measures.PRESENT_VALUE)), marketData, ReferenceData.standard());
+    var trade = FxSwapTrade.of(TradeInfo.builder().id(StandardId.of("SERVICE", "s1")).build(), FxSwap.of(near, far));
+    Results direct = RUNNER.calculate(
+        RULES, List.of(trade), List.of(Column.of(Measures.PRESENT_VALUE)), MARKET_DATA, ReferenceData.standard());
     CurrencyAmount expected = (CurrencyAmount) direct.get(0, 0).getValue();
 
     TradeDto swap = new TradeDto("s1", "FX_SWAP", null, null, null,
         new LegDto(money("USD", "16200"), money("GBP", "10000"), NEAR),
         new LegDto(money("GBP", "10000"), money("USD", "16230"), FAR));
-    var result = service.valuate(request(swap)).results().get(0);
+    var result = SERVICE.valuate(request(swap)).results().get(0);
 
     assertThat(result.error()).isNull();
     assertThat(result.values().get("PRESENT_VALUE")).containsExactly(
@@ -112,12 +112,12 @@ public class FxValuationServiceTest {
         CurrencyAmount.of(Currency.GBP, -10000),
         com.opengamma.strata.basics.currency.FxRate.of(Currency.GBP, Currency.USD, 1.62),
         FAR);
-    var trade = FxSingleTrade.of(TradeInfo.builder().id(StandardId.of("service", "t1")).build(), viaRate);
-    Results direct = runner.calculate(
-        rules, List.of(trade), List.of(Column.of(Measures.PRESENT_VALUE)), marketData, ReferenceData.standard());
+    var trade = FxSingleTrade.of(TradeInfo.builder().id(StandardId.of("SERVICE", "t1")).build(), viaRate);
+    Results direct = RUNNER.calculate(
+        RULES, List.of(trade), List.of(Column.of(Measures.PRESENT_VALUE)), MARKET_DATA, ReferenceData.standard());
     CurrencyAmount expected = (CurrencyAmount) direct.get(0, 0).getValue();
 
-    var actual = service.valuate(request(single("t1", "USD", "16200", "GBP", "10000", FAR)))
+    var actual = SERVICE.valuate(request(single("t1", "USD", "16200", "GBP", "10000", FAR)))
         .results().get(0).values().get("PRESENT_VALUE");
     assertThat(actual).hasSize(1);
     assertThat(actual.get(0).currency()).isEqualTo(expected.getCurrency().getCode());
@@ -128,7 +128,7 @@ public class FxValuationServiceTest {
   @Test
   void failingTrade_doesNotFailOthers() {
     // no market data exists for this currency pair
-    var response = service.valuate(request(
+    var response = SERVICE.valuate(request(
         single("good", "USD", "16200", "GBP", "10000", FAR),
         single("bad", "ZAR", "1000", "NOK", "900", FAR)));
 
@@ -146,7 +146,7 @@ public class FxValuationServiceTest {
         new TradeDto("a", "FX_SINGLE", money("usd", "-1"), money("USD", "5"), null, null, null),
         new TradeDto("a", "FX_FORWARD", null, null, null, null, null)));
 
-    assertThatThrownBy(() -> service.valuate(bad))
+    assertThatThrownBy(() -> SERVICE.valuate(bad))
         .isInstanceOfSatisfying(RequestValidationException.class, ex -> {
           var codes = ex.getErrors().stream().map(e -> e.code()).toList();
           assertThat(codes).contains(
@@ -157,10 +157,10 @@ public class FxValuationServiceTest {
 
   @Test
   void validation_sameCurrencyAndEmptyTrades() {
-    assertThatThrownBy(() -> service.valuate(request(single("a", "USD", "1", "USD", "1", FAR))))
+    assertThatThrownBy(() -> SERVICE.valuate(request(single("a", "USD", "1", "USD", "1", FAR))))
         .isInstanceOfSatisfying(RequestValidationException.class,
             ex -> assertThat(ex.getErrors()).extracting("code").contains("SAME_CURRENCY"));
-    assertThatThrownBy(() -> service.valuate(request()))
+    assertThatThrownBy(() -> SERVICE.valuate(request()))
         .isInstanceOfSatisfying(RequestValidationException.class,
             ex -> assertThat(ex.getErrors()).extracting("field").contains("trades"));
   }
@@ -170,7 +170,7 @@ public class FxValuationServiceTest {
     TradeDto swap = new TradeDto("s", "FX_SWAP", null, null, null,
         new LegDto(money("USD", "1"), money("GBP", "1"), FAR),
         new LegDto(money("GBP", "1"), money("USD", "1"), NEAR));
-    assertThatThrownBy(() -> service.valuate(request(swap)))
+    assertThatThrownBy(() -> SERVICE.valuate(request(swap)))
         .isInstanceOfSatisfying(RequestValidationException.class,
             ex -> assertThat(ex.getErrors()).extracting("code").contains("INVALID_DATES"));
   }

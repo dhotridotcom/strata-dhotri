@@ -85,18 +85,9 @@
       <groupId>com.opengamma.strata</groupId>
       <artifactId>strata-pricer</artifactId>
     </dependency>
-    <!-- supplies the built-in example market data for the first slice (technical debt, see ADR 0001) -->
     <dependency>
       <groupId>com.opengamma.strata</groupId>
-      <artifactId>strata-examples</artifactId>
-      <version>${project.version}</version>
-      <exclusions>
-        <!-- Spring Boot uses Logback -->
-        <exclusion>
-          <groupId>org.slf4j</groupId>
-          <artifactId>slf4j-simple</artifactId>
-        </exclusion>
-      </exclusions>
+      <artifactId>strata-loader</artifactId>
     </dependency>
 
     <!-- Spring -->
@@ -110,6 +101,19 @@
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-test</artifactId>
       <scope>test</scope>
+    </dependency>
+    <!-- test only: guards the copied example market data against the original (examples is never published) -->
+    <dependency>
+      <groupId>com.opengamma.strata</groupId>
+      <artifactId>strata-examples</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+      <exclusions>
+        <exclusion>
+          <groupId>org.slf4j</groupId>
+          <artifactId>slf4j-simple</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
   </dependencies>
 

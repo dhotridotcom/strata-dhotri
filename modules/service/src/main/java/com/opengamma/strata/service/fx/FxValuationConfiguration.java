@@ -1,11 +1,9 @@
 /*
- * Copyright (C) 2026 - present by the strata-dhotri contributors
+ * Copyright (C) 2026 - present by DhotriDotCom Ltd
  *
  * Please see distribution for license.
  */
 package com.opengamma.strata.service.fx;
-
-import java.time.LocalDate;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -13,9 +11,6 @@ import org.springframework.context.annotation.Configuration;
 import com.opengamma.strata.basics.ReferenceData;
 import com.opengamma.strata.calc.CalculationRules;
 import com.opengamma.strata.calc.CalculationRunner;
-import com.opengamma.strata.data.MarketData;
-import com.opengamma.strata.examples.marketdata.ExampleMarketData;
-import com.opengamma.strata.examples.marketdata.ExampleMarketDataBuilder;
 import com.opengamma.strata.measure.StandardComponents;
 
 /**
@@ -23,9 +18,6 @@ import com.opengamma.strata.measure.StandardComponents;
  */
 @Configuration
 public class FxValuationConfiguration {
-
-  /** The only valuation date for which example market data exists. */
-  static final LocalDate EXAMPLE_VALUATION_DATE = LocalDate.of(2014, 1, 22);
 
   /**
    * The shared calculation runner, closed on shutdown.
@@ -45,11 +37,9 @@ public class FxValuationConfiguration {
    */
   @Bean
   public FxValuationService fxValuationService(CalculationRunner runner) {
-    ExampleMarketDataBuilder builder = ExampleMarketData.builder();
-    MarketData marketData = builder.buildSnapshot(EXAMPLE_VALUATION_DATE);
-    CalculationRules rules = CalculationRules.of(
-        StandardComponents.calculationFunctions(), builder.ratesLookup(EXAMPLE_VALUATION_DATE));
-    return new FxValuationService(runner, rules, marketData, ReferenceData.standard());
+    ExampleFxMarketData data = new ExampleFxMarketData();
+    CalculationRules rules = CalculationRules.of(StandardComponents.calculationFunctions(), data.ratesLookup());
+    return new FxValuationService(runner, rules, data.marketData(), ReferenceData.standard());
   }
 
 }

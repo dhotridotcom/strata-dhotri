@@ -12,10 +12,10 @@ Design the first vertical slice: remotely invocable FX forward (`FxSingle`) / FX
 Gate 2 approved; FX valuation service implemented and tested locally (11 tests, HTTP smoke test OK).
 
 ## Next approved action
-First-slice implementation done locally on branch feature/fx-valuation-service (tests pass; not pushed). Awaiting PD-011..PD-013.
+First-slice implementation complete on feature/fx-valuation-service; PR open for review. No further work approved.
 
 ## Blocked by
-PD-011, PD-012, PD-013.
+NONE
 
 ## Accepted decision references
 - D-001 (first slice); D-003..D-006 (HTTP+JSON, Spring Boot/Java 17, number handling, modules/service)
@@ -31,6 +31,6 @@ PD-011, PD-012, PD-013.
 - FACT: `examples` module carries a "no backwards compatibility" notice and hard-wires filesystem paths/`System.out`.
 - FACT: GitHub Project `strata-dhotri` = user project #2 (dhotridotcom/projects/2), empty (0 items). Status: Backlog, Ready, In progress, In review, Done. Fields: Priority P0-P2, Size XS-XL, Estimate, Iteration. A separate project #1 "FX Cross MCP" exists; do not use it. Token now has `project` scope. Repo has default labels, no issues, only dependabot PRs; Mergify expects `auto-merge` label and `build` check.
 - FACT: Engine default (NATURAL reporting currency) returns FX PV as a single `CurrencyAmount` in the market-convention base currency, not a `MultiCurrencyAmount`.
-- FACT: `strata-examples` has maven.install.skip/deploy.skip; standalone service runs need `mvn -pl examples install -DskipTests -Dmaven.install.skip=false` first.
-- FACT: checkstyle (failsOnError) runs in process-sources and enforces an OpenGamma copyright-header regex; local runs use `-Dcheckstyle.skip=true` until PD-012.
-- FACT: Verify command: `mvn -pl modules/service -am test -Dcheckstyle.skip=true -Dtest='FxValuation*Test,ExamplesTest#test_fxPricing*' -Dsurefire.failIfNoSpecifiedTests=false`.
+- FACT: `strata-examples` has maven.install.skip/deploy.skip (never published); service only uses it in test scope. Build the service with `-am`.
+- FACT: checkstyle (failsOnError) runs in process-sources and enforces an OpenGamma copyright-header regex; checkstyle runs normally; header rules are local copies in `modules/checkstyle/` (D-010).
+- FACT: Verify command: `mvn -pl modules/service -am test -Dtest='FxValuation*Test,ExamplesTest#test_fxPricing*' -Dsurefire.failIfNoSpecifiedTests=false`.

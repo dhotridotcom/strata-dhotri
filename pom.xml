@@ -47,7 +47,7 @@
   <modules>
     <module>modules</module>
     <module>examples</module>
-    <!-- depends on examples, so registered here rather than in modules/pom.xml -->
+    <!-- test-scope dependency on examples, so registered here rather than in modules/pom.xml -->
     <module>modules/service</module>
   </modules>
 

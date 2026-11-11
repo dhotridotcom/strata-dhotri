@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 - present by the strata-dhotri contributors
+ * Copyright (C) 2026 - present by DhotriDotCom Ltd
  *
  * Please see distribution for license.
  */
