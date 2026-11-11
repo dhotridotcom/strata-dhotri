@@ -12,3 +12,4 @@
 | D-006 | Accepted | Service lives in new `modules/service` in the existing reactor | User, 2026-11-11 (PD-004 A) | Reuse build and versioning |
 | D-007 | Accepted | Gate 2 deliverable: ADR 0001 + v1 FX valuation contract (`docs/adr/`) | User, 2026-11-11 (PD-006) | |
 | D-008 | Accepted | Spring Boot 3.5.x line, Java 17 | User, 2026-11-11 (PD-007) | |
+| D-009 | Accepted | PD-008 Gate 2 approved; PD-009 GitHub issue #9, project #2 item, docs PR #10; PD-010 stub Python files/PNGs excluded | User, 2026-11-11 | |
