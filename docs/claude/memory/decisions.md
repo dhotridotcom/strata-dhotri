@@ -23,3 +23,4 @@
 | D-017 | Accepted | httpx (sync first) + stdlib dataclasses/Decimal; floats rejected | User, 2026-11-12 (PD-019 A); ADR 0002 | One dependency; contract is small |
 | D-018 | Accepted | Per-trade failures as result objects with `unwrap()`; request-level and transport errors raise | User, 2026-11-12 (PD-020 A); ADR 0002 | Matches service "one bad trade does not fail others" |
 | D-019 | Accepted | Tests: MockTransport + shared fixtures + opt-in integration (`STRATA_SERVICE_URL`) | User, 2026-11-12 (PD-021 A); ADR 0002 | No running Java service needed for unit tests |
+| D-020 | Accepted | Python client implementation phase approved; issue + project item for it; delete the untracked repo-root Python stub | User, 2026-11-12 (PD-022, PD-023, PD-024) | ADR 0002 |

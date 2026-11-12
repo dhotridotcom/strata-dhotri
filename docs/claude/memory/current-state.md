@@ -3,22 +3,22 @@
 Last materially updated: 2026-11-12
 
 ## Current phase
-Python client design (Gate 3), approved 2026-11-12 (PD-016). The FX valuation service is on `main` (PR #12 merged; issue #9 closed).
+Python client implementation (Gate 4), approved 2026-11-12 (PD-022..PD-024). Tracking: issue #14, project #2. The FX valuation service is on `main` (PR #12; issue #9 closed).
 
 ## Current objective
-Python client design is complete (ADR 0002, decisions D-016..D-019). Waiting for the user to approve ADR 0002 and the implementation phase (PD-022). No client code exists.
+Land the Python client (`clients/python/`, branch `python-client`) on `main`. Code, tests and docs are done and verified locally; waiting for PRs to merge in order (#13 ADR 0002 first, then the client PR).
 
 ## Last meaningful milestone
-ADR 0002 written 2026-11-12 (docs only). Before that, PR #12 merged: `modules/service` on `main`, verified against the dependabot bumps (11 service tests + FX example test pass with checkstyle on).
+2026-11-12: `clients/python/` implemented per ADR 0002. `uv run pytest` = 30 passed (28 unit, 2 integration against a locally started service; forward PV 87.13921197842137 GBP matched the fixture exactly).
 
 ## Next approved action
-NONE. Next proposed: implementation phase for `clients/python/` per ADR 0002 (needs PD-022).
+After PR #13 merges: open the client PR into `main` (branch `python-client`, merge `main` first), user reviews and merges. Then close issue #14 and propose the next capability (PD-017). STOP for approval.
 
 ## Blocked by
-PD-022 (user approval)
+NONE (waiting on the user to merge PR #13 and then the client PR)
 
 ## Accepted decision references
-- D-001 (first slice); D-003..D-006 (HTTP+JSON, Spring Boot/Java 17, number handling, modules/service); D-010..D-012 (header + checkstyle copies, copied market data, push/PR); D-013, D-014 (landing PR, Python client direction)
+- D-001 (first slice); D-003..D-006 (HTTP+JSON, Spring Boot/Java 17, number handling, modules/service); D-010..D-012 (header + checkstyle copies, copied market data, push/PR); D-013, D-014 (landing PR, Python client direction); D-016..D-019 (client design, ADR 0002); D-020 (implementation phase approved)
 
 ## Important non-obvious findings
 - FACT: Maven multi-module build, `maven.compiler.release=8` (service module overrides to 17), CI on JDK 8/11/17/21 (`.circleci`). No `.github/workflows`.
@@ -34,3 +34,5 @@ PD-022 (user approval)
 - FACT: PR #11 merged into the docs branch after #10 had merged to `main`, so the service was not on `main`; stacked PRs need retargeting before the base merges.
 - FACT: Verify command: `mvn -pl modules/service -am test -Dtest='FxValuation*Test,ExamplesTest#test_fxPricing*' -Dsurefire.failIfNoSpecifiedTests=false`.
 - FACT: Repo root has an untracked uv stub (`pyproject.toml`, `.python-version`, `src/strata_dhotri/`) deliberately left out of PRs; likely home for the Python client.
+- FACT: Start the service for manual/integration runs with `mvn -pl modules/service -am install -DskipTests` once, then `mvn -pl modules/service spring-boot:run` (`-am` cannot be combined with `spring-boot:run`). Client tests: `cd clients/python && uv run pytest` (set `STRATA_SERVICE_URL` for the integration tests).
+- FACT: Do not stack PRs on an unmerged base branch; open dependent PRs only after the base PR merges (PR #11 lesson).
