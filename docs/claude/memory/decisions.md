@@ -18,3 +18,4 @@
 | D-012 | Accepted | Push `feature/fx-valuation-service` and open implementation PR (base: docs branch until #10 merges) | User, 2026-11-11 (PD-013) | |
 | D-013 | Accepted | Land the implementation on `main` via a PR from the docs-branch tip (PR from `land-fx-service`); user reviews/merges | User, 2026-11-12 (PD-015) | PR #11 merged into the wrong base |
 | D-014 | Accepted | Next capability direction: Python client (design phase first; not yet started) | User, 2026-11-12 (PD-014) | |
+| D-015 | Accepted | Python client design phase (Gate 3) approved; PR #12 merged, issue #9 closed | User, 2026-11-12 (PD-016) | |
