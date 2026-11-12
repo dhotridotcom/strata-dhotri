@@ -129,6 +129,6 @@ If existing conventions are insufficient, propose the smallest suitable memory a
 
 ## 11. Current roadmap status
 
-The current approved phase is **Service Architecture** (Gate 1 Discovery approved 2026-11-11).
+No phase is active: Discovery and Service Architecture are approved and the first slice is implemented; the Python client design phase is next, pending approval (see phases/CURRENT.md).
 
 Detailed instructions for the current phase live in the separate current-phase artefact and should be replaced when the project advances to the next gate.

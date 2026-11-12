@@ -16,3 +16,5 @@
 | D-010 | Accepted | New/touched files carry header `Copyright (C) <year> - present by DhotriDotCom Ltd`; local checkstyle rule copies in `modules/checkstyle/` accept it and the OpenGamma header | User, 2026-11-11 (PD-012) | Inherited rule rejected the new header |
 | D-011 | Accepted | Copy example curve data + small loader into `modules/service`; `strata-examples` test-scope only | User, 2026-11-11 (PD-011) | examples is never published |
 | D-012 | Accepted | Push `feature/fx-valuation-service` and open implementation PR (base: docs branch until #10 merges) | User, 2026-11-11 (PD-013) | |
+| D-013 | Accepted | Land the implementation on `main` via a PR from the docs-branch tip (PR from `land-fx-service`); user reviews/merges | User, 2026-11-12 (PD-015) | PR #11 merged into the wrong base |
+| D-014 | Accepted | Next capability direction: Python client (design phase first; not yet started) | User, 2026-11-12 (PD-014) | |

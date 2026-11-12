@@ -1,20 +1,15 @@
-# strata-dhotri Current Phase: Service Architecture (first vertical slice)
+# strata-dhotri Current Phase: between phases (landing first slice)
 
 Invoke `ddc-enhance-proj` and apply the `strata-dhotri` Project Constitution.
-Replaces the Discovery artefact (Gate 1 approved 2026-11-11).
 
 ```text
-CURRENT PHASE: SERVICE ARCHITECTURE ONLY
+CURRENT PHASE: NONE ACTIVE — first slice (FX valuation service) is being landed on main
 ```
 
-## Approved scope (user, 2026-11-11)
-Slice: FX forward (`FxSingle`) / FX swap PV on built-in example market data (D-001). Excludes calibration, CSV loading, bulk valuation.
+Gates 1 (Discovery) and 2 (Service Architecture) approved 2026-11-11; first-slice implementation done (ADR 0001, `modules/service`).
 
-1. Transport and framework: at most three options each, with recommendation.
-2. External contract draft: currencies, dates, number representation, structured errors, versioning; lightweight check vs ordinary clients, Python client, MCP.
-3. Service shape: `CalculationRunner` lifecycle; market-data supply (service owns example snapshot).
-4. Populate memory (done).
-5. Build check on JDK 21 (blocked: only a JRE is installed, see PD-005).
+## Next
+User direction (2026-11-12): Python client. Its design phase needs a phase artefact and explicit Gate 3 approval (PD-016) before any client code. Do not start it until the landing PR has merged and the user approves.
 
 ## Prohibitions
-No production service code. No remote GitHub mutation. Do not choose transport, framework, contract or module placement for the user. Do not advance to implementation; STOP at the Gate 2 proposal.
+Do not implement the Python client, add MCP, or change the service contract without an approved phase. Do not merge PRs or add the `auto-merge` label.
