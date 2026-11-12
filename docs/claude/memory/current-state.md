@@ -6,16 +6,16 @@ Last materially updated: 2026-11-12
 Python client design (Gate 3), approved 2026-11-12 (PD-016). The FX valuation service is on `main` (PR #12 merged; issue #9 closed).
 
 ## Current objective
-Decide how the Python client is packaged, built and exposed (PD-018..PD-021), then write ADR 0002 and an API sketch. Docs only; no client code.
+Python client design is complete (ADR 0002, decisions D-016..D-019). Waiting for the user to approve ADR 0002 and the implementation phase (PD-022). No client code exists.
 
 ## Last meaningful milestone
-PR #12 merged 2026-11-12: `modules/service` on `main`, verified against the dependabot bumps (11 service tests + FX example test pass with checkstyle on).
+ADR 0002 written 2026-11-12 (docs only). Before that, PR #12 merged: `modules/service` on `main`, verified against the dependabot bumps (11 service tests + FX example test pass with checkstyle on).
 
 ## Next approved action
-Present the Gate 3 decisions and STOP for the user's choices; then write ADR 0002 + API sketch (docs only) and STOP again before implementation.
+NONE. Next proposed: implementation phase for `clients/python/` per ADR 0002 (needs PD-022).
 
 ## Blocked by
-PD-018..PD-021 (user decisions)
+PD-022 (user approval)
 
 ## Accepted decision references
 - D-001 (first slice); D-003..D-006 (HTTP+JSON, Spring Boot/Java 17, number handling, modules/service); D-010..D-012 (header + checkstyle copies, copied market data, push/PR); D-013, D-014 (landing PR, Python client direction)

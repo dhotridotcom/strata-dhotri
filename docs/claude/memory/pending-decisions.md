@@ -4,8 +4,7 @@
 
 | ID | Blocking | Decision / Question | Status | Needed by | Known options |
 |---|---|---|---|---|---|
-| PD-018 | YES | Python client location/packaging | Waiting for user | Gate 3 | `clients/python/` own uv project; root stub; separate repo |
-| PD-019 | YES | HTTP library and model style | Waiting for user | Gate 3 | httpx + stdlib dataclasses; httpx + pydantic v2; requests + dataclasses |
-| PD-020 | YES | Result/error surface | Waiting for user | Gate 3 | result objects with `unwrap()`; raise on any error; both via flag |
-| PD-021 | YES | Test strategy | Waiting for user | Gate 3 | mock transport + shared fixtures + opt-in integration; integration only |
+| PD-022 | YES | Approve ADR 0002 and start the Python client implementation phase (Gate 4) | Waiting for user | before any client code | approve / change ADR |
+| PD-023 | NO | Create a GitHub issue + project #2 item for the Python client | Waiting for user | with PD-022 | approve / skip |
+| PD-024 | NO | Remove the untracked repo-root Python stub (`pyproject.toml`, `.python-version`, `src/strata_dhotri/`) in the main checkout | Waiting for user | implementation phase | delete; keep; move |
 | PD-017 | NO | Later: market data as request input, more FX measures, MCP | Deferred | after Python client | to be proposed |
