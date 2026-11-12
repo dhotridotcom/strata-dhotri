@@ -4,4 +4,5 @@
 
 | ID | Blocking | Decision / Question | Status | Needed by | Known options |
 |---|---|---|---|---|---|
-| PD-008 | YES | Approve Gate 2 (ADR 0001 + contract v1 as written) and start the first-slice implementation phase | Waiting for user | Gate 2 | approve / request changes |
+| PD-016 | NO | Approve the Python client design phase (Gate 3 proposal): packaging, HTTP library, decimals, error surface, tests | Waiting for user (after landing PR merges) | next phase | design proposal, then approval |
+| PD-017 | NO | Later: market data as request input, more FX measures, MCP | Deferred | after Python client | to be proposed |

@@ -33,6 +33,10 @@ Rules: `trades` non-empty with unique `id`; both amounts positive; currencies di
 ```
 Amount values above are illustrative only.
 
+`PRESENT_VALUE` is a list for forward compatibility. With Strata's default "natural" reporting currency, the engine returns **one** entry: the PV converted to the base currency of the trade's market-convention currency pair (e.g. GBP for GBP/USD). This is Strata's own behaviour and matches `FxPricingExample`; it is not altered by the service. Returning unconverted per-currency amounts or a caller-chosen reporting currency would be an additive change (not in v1).
+
+Per-trade `error.code` is the Strata `FailureReason` name (e.g. `ERROR`, `MISSING_DATA`); `message` is the engine's text. Request-level `errors[].code` values: `REQUIRED`, `UNSUPPORTED_VALUATION_DATE`, `UNSUPPORTED_MEASURE`, `UNSUPPORTED_TYPE`, `INVALID_CURRENCY`, `NON_POSITIVE_AMOUNT`, `SAME_CURRENCY`, `DUPLICATE_ID`, `INVALID_DATES`, `INVALID_FIELD`.
+
 ## Request-level errors
 HTTP 400 `application/problem+json` (RFC 9457) with `type`, `title`, `status`, `detail` and an `errors[]` list of `{field, code, message}`.
 

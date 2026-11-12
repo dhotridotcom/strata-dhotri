@@ -780,6 +780,9 @@
     <!-- Properties for maven-checkstyle-plugin -->
     <!-- versions must be retained to allow the version to be overridden on the command line -->
     <build-config.version>2.8.1</build-config.version>
+    <!-- local copies of the build-config rules; the header rule also accepts the DhotriDotCom Ltd header -->
+    <checkstyle.config.main>${basedir}/../checkstyle/checkstyle-main.xml</checkstyle.config.main>
+    <checkstyle.config.test>${basedir}/../checkstyle/checkstyle-test.xml</checkstyle.config.test>
     <checkstyle.version>8.45.1</checkstyle.version>
     <!-- Properties for maven-javadoc-plugin -->
     <windowtitle>OpenGamma Strata</windowtitle>
