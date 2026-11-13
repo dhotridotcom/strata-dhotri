@@ -6,13 +6,13 @@ Last materially updated: 2026-11-12
 Python client implementation (Gate 4), approved 2026-11-12 (PD-022..PD-024). Tracking: issue #14, project #2. The FX valuation service is on `main` (PR #12; issue #9 closed).
 
 ## Current objective
-Land the Python client (`clients/python/`, branch `python-client`) on `main`. Code, tests and docs are done and verified locally. PR #13 (ADR 0002) merged 2026-11-13; the client PR is not yet opened (needs the user's go-ahead).
+Land the Python client (`clients/python/`, branch `python-client`) on `main`. Code, tests and docs are done and verified locally. PR #13 (ADR 0002) merged 2026-11-13; client PR #16 opened 2026-11-13 and awaits the user's review/merge. Open owner question: next capability (issue #15, question 2 / PD-017).
 
 ## Last meaningful milestone
 2026-11-12: `clients/python/` implemented per ADR 0002. `uv run pytest` = 30 passed (28 unit, 2 integration against a locally started service; forward PV 87.13921197842137 GBP matched the fixture exactly).
 
 ## Next approved action
-With the user's go-ahead: open the client PR into `main` (branch `python-client`, merge `main` first) and add it to project #2 (Status In review); user reviews and merges. Then close issue #14 and propose the next capability (PD-017). STOP for approval.
+Client PR #16 is open (user approved 2026-11-13) and on project #2 as In review; user reviews and merges. Then close issue #14 and propose the next capability (PD-017). STOP for approval.
 
 ## Blocked by
 NONE (waiting on the user to merge PR #13 and then the client PR)
