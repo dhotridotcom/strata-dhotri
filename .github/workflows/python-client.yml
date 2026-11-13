@@ -1,0 +1,55 @@
+name: python-client
+
+on:
+  pull_request:
+    paths:
+      - "clients/python/**"
+      - "modules/service/**"
+      - ".github/workflows/python-client.yml"
+  push:
+    branches: [main]
+    paths:
+      - "clients/python/**"
+      - "modules/service/**"
+      - ".github/workflows/python-client.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      # strata-examples sets maven.install.skip; the service needs it (test scope)
+      # in the local repository to resolve dependencies for spring-boot:run.
+      - name: Build service and its reactor dependencies
+        run: mvn -B -ntp -pl modules/service -am install -DskipTests -Dmaven.install.skip=false
+
+      - name: Start service
+        working-directory: modules/service
+        run: |
+          nohup mvn -B -ntp spring-boot:run > "$RUNNER_TEMP/service.log" 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -s -o /dev/null http://localhost:8080/; then echo "service up"; exit 0; fi
+            sleep 3
+          done
+          cat "$RUNNER_TEMP/service.log"
+          exit 1
+
+      - uses: astral-sh/setup-uv@v5
+
+      - name: Unit and integration tests
+        working-directory: clients/python
+        env:
+          STRATA_SERVICE_URL: http://localhost:8080
+        run: uv run --locked pytest -v -rs
+
+      - name: Service log
+        if: always()
+        run: cat "$RUNNER_TEMP/service.log" || true
