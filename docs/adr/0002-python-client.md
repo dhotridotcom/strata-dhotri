@@ -61,11 +61,8 @@ clients/python/
 - Enables: a stable Python entry point for the FX slice, usable from notebooks, scripts and later agents/MCP.
 - Constrains: valuation date is fixed to 2014-01-22 by the service; client examples and integration tests use it.
 - Drift risk: the contract is described in prose; fixtures plus the opt-in integration test are the guard. An OpenAPI document from the service would be a later improvement (not in this ADR).
-- Integration tests need a running service, started today with `mvn -pl modules/service -am spring-boot:run` (no packaged jar yet).
+- Integration tests need a running service, started today with `mvn -pl modules/service -am install -DskipTests` once, then `mvn -pl modules/service spring-boot:run` (no packaged jar yet; `-am` cannot be combined with `spring-boot:run`).
 - No CI workflow exists in the repo; client tests are run manually (`uv run pytest` in `clients/python/`) until CI is decided.
 
-## Implementation phase (not started; needs separate approval)
-1. Create `clients/python/` with the layout above and the models/errors/client.
-2. Write fixtures and unit tests; run them with `uv run pytest`.
-3. Run the integration test against a locally started service and record the result.
-4. Track in a new GitHub issue and project item (needs approval).
+## Implementation record (2026-11-12, issue #14)
+Implemented as designed in `clients/python/`, with no change to the sketch. `uv run pytest` there: 30 tests pass — 28 unit tests on `MockTransport` and 2 integration tests against a locally started service. The integration run matched the recorded fixture exactly (forward USD 16,200 / GBP 10,000 paying 2014-09-14: PV `87.13921197842137` GBP).
