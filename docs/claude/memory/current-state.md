@@ -6,13 +6,13 @@ Last materially updated: 2026-11-12
 Python client implementation (Gate 4), approved 2026-11-12 (PD-022..PD-024). Tracking: issue #14, project #2. The FX valuation service is on `main` (PR #12; issue #9 closed).
 
 ## Current objective
-Land the Python client (`clients/python/`, branch `python-client`) on `main`. Code, tests and docs are done and verified locally; waiting for PRs to merge in order (#13 ADR 0002 first, then the client PR).
+Land the Python client (`clients/python/`, branch `python-client`) on `main`. Code, tests and docs are done and verified locally. PR #13 (ADR 0002) merged 2026-11-13; the client PR is not yet opened (needs the user's go-ahead).
 
 ## Last meaningful milestone
 2026-11-12: `clients/python/` implemented per ADR 0002. `uv run pytest` = 30 passed (28 unit, 2 integration against a locally started service; forward PV 87.13921197842137 GBP matched the fixture exactly).
 
 ## Next approved action
-After PR #13 merges: open the client PR into `main` (branch `python-client`, merge `main` first), user reviews and merges. Then close issue #14 and propose the next capability (PD-017). STOP for approval.
+With the user's go-ahead: open the client PR into `main` (branch `python-client`, merge `main` first) and add it to project #2 (Status In review); user reviews and merges. Then close issue #14 and propose the next capability (PD-017). STOP for approval.
 
 ## Blocked by
 NONE (waiting on the user to merge PR #13 and then the client PR)
@@ -36,3 +36,4 @@ NONE (waiting on the user to merge PR #13 and then the client PR)
 - FACT: Repo root has an untracked uv stub (`pyproject.toml`, `.python-version`, `src/strata_dhotri/`) deliberately left out of PRs; likely home for the Python client.
 - FACT: Start the service for manual/integration runs with `mvn -pl modules/service -am install -DskipTests` once, then `mvn -pl modules/service spring-boot:run` (`-am` cannot be combined with `spring-boot:run`). Client tests: `cd clients/python && uv run pytest` (set `STRATA_SERVICE_URL` for the integration tests).
 - FACT: Do not stack PRs on an unmerged base branch; open dependent PRs only after the base PR merges (PR #11 lesson).
+- FACT: Project convention (user, 2026-11-13): every PR is also an item in project #2 with its own Status (Ready/In progress/In review/Done), in addition to issues. PRs #10-#13 added, all Done. Add each new PR when it is opened and update Status when it merges. Repo and project are private (account dhotridotcom).
