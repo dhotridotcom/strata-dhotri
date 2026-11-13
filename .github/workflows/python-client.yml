@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "21"  # joda-convert 3.x ships Java 21 class files
           cache: maven
 
       # strata-examples sets maven.install.skip; the service needs it (test scope)
