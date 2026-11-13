@@ -18,3 +18,8 @@
 | D-012 | Accepted | Push `feature/fx-valuation-service` and open implementation PR (base: docs branch until #10 merges) | User, 2026-11-11 (PD-013) | |
 | D-013 | Accepted | Land the implementation on `main` via a PR from the docs-branch tip (PR from `land-fx-service`); user reviews/merges | User, 2026-11-12 (PD-015) | PR #11 merged into the wrong base |
 | D-014 | Accepted | Next capability direction: Python client (design phase first; not yet started) | User, 2026-11-12 (PD-014) | |
+| D-015 | Accepted | Python client design phase (Gate 3) approved; PR #12 merged, issue #9 closed | User, 2026-11-12 (PD-016) | |
+| D-016 | Accepted | Python client: `clients/python/` own uv project, dist `strata-dhotri-client`, import `strata_dhotri` | User, 2026-11-12 (PD-018 A); ADR 0002 | Avoids README/src clash with the Java layout |
+| D-017 | Accepted | httpx (sync first) + stdlib dataclasses/Decimal; floats rejected | User, 2026-11-12 (PD-019 A); ADR 0002 | One dependency; contract is small |
+| D-018 | Accepted | Per-trade failures as result objects with `unwrap()`; request-level and transport errors raise | User, 2026-11-12 (PD-020 A); ADR 0002 | Matches service "one bad trade does not fail others" |
+| D-019 | Accepted | Tests: MockTransport + shared fixtures + opt-in integration (`STRATA_SERVICE_URL`) | User, 2026-11-12 (PD-021 A); ADR 0002 | No running Java service needed for unit tests |

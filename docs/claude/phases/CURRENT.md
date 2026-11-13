@@ -1,15 +1,15 @@
-# strata-dhotri Current Phase: between phases (landing first slice)
+# strata-dhotri Current Phase: Python client design complete — awaiting implementation approval
 
 Invoke `ddc-enhance-proj` and apply the `strata-dhotri` Project Constitution.
 
 ```text
-CURRENT PHASE: NONE ACTIVE — first slice (FX valuation service) is being landed on main
+CURRENT PHASE: NONE ACTIVE — Python client design done (ADR 0002); implementation needs explicit approval (PD-022)
 ```
 
-Gates 1 (Discovery) and 2 (Service Architecture) approved 2026-11-11; first-slice implementation done (ADR 0001, `modules/service`).
+Gates 1 (Discovery), 2 (Service Architecture) and 3 (Python client design) are approved. The FX valuation service is on `main` (ADR 0001, `modules/service`).
 
 ## Next
-User direction (2026-11-12): Python client. Its design phase needs a phase artefact and explicit Gate 3 approval (PD-016) before any client code. Do not start it until the landing PR has merged and the user approves.
+On approval, an implementation phase for `clients/python/` exactly as ADR 0002 describes: models/errors/client, fixtures and unit tests, one opt-in integration run. The phase artefact for it replaces this file.
 
 ## Prohibitions
-Do not implement the Python client, add MCP, or change the service contract without an approved phase. Do not merge PRs or add the `auto-merge` label.
+No client code, MCP, or service contract change without an approved phase. Do not merge PRs or add the `auto-merge` label.

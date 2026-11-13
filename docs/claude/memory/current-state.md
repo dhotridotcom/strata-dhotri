@@ -3,20 +3,19 @@
 Last materially updated: 2026-11-12
 
 ## Current phase
-Between phases. First slice (FX valuation service) is implemented and merged to the docs branch, and is being landed on `main`. Gates 1 and 2 approved 2026-11-11. Tracking: issue #9 (reopened until code is on `main`), project #2.
+Python client design (Gate 3), approved 2026-11-12 (PD-016). The FX valuation service is on `main` (PR #12 merged; issue #9 closed).
 
 ## Current objective
-Land the FX valuation service on `main` (PD-015 approved), then start a **Python client design phase** (direction chosen by user 2026-11-12, PD-014). The design phase has not started; it needs its own phase artefact and Gate 3 approval before any client code.
+Python client design is complete (ADR 0002, decisions D-016..D-019). Waiting for the user to approve ADR 0002 and the implementation phase (PD-022). No client code exists.
 
 ## Last meaningful milestone
-FX valuation service built and tested (11 service tests + FX example test pass with checkstyle on; HTTP smoke test OK), also re-verified against the dependabot bumps now on `main` (corporate-parent 3.0.3, Mockito 5.24, slf4j 2.0.20).
+ADR 0002 written 2026-11-12 (docs only). Before that, PR #12 merged: `modules/service` on `main`, verified against the dependabot bumps (11 service tests + FX example test pass with checkstyle on).
 
 ## Next approved action
-1. Open a PR into `main` from branch `land-fx-service` (docs branch + merge of `main`) to land `modules/service`; user reviews and merges. Do not add `auto-merge`.
-2. After it merges: close issue #9 and propose the Python client design phase (packaging, HTTP library, decimal handling, per-trade error surface, test strategy against the contract). STOP for approval.
+NONE. Next proposed: implementation phase for `clients/python/` per ADR 0002 (needs PD-022).
 
 ## Blocked by
-NONE (waiting on user to merge the landing PR)
+PD-022 (user approval)
 
 ## Accepted decision references
 - D-001 (first slice); D-003..D-006 (HTTP+JSON, Spring Boot/Java 17, number handling, modules/service); D-010..D-012 (header + checkstyle copies, copied market data, push/PR); D-013, D-014 (landing PR, Python client direction)
