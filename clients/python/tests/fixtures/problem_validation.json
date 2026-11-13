@@ -1,0 +1,24 @@
+{
+    "type": "urn:strata-dhotri:problem:validation-failed",
+    "title": "Request validation failed",
+    "status": 400,
+    "detail": "Request validation failed with 3 error(s)",
+    "instance": "/v1/fx/valuations",
+    "errors": [
+        {
+            "field": "valuationDate",
+            "code": "UNSUPPORTED_VALUATION_DATE",
+            "message": "only valuationDate 2014-01-22 is supported"
+        },
+        {
+            "field": "measures",
+            "code": "REQUIRED",
+            "message": "at least one measure is required"
+        },
+        {
+            "field": "trades",
+            "code": "REQUIRED",
+            "message": "at least one trade is required"
+        }
+    ]
+}

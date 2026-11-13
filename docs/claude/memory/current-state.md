@@ -3,19 +3,19 @@
 Last materially updated: 2026-11-12
 
 ## Current phase
-Python client design (Gate 3), approved 2026-11-12 (PD-016). The FX valuation service is on `main` (PR #12 merged; issue #9 closed).
+Python client implementation done on branch `feature/python-client` (PR open, issue #17). Earlier: Python client design (Gate 3), approved 2026-11-12 (PD-016). The FX valuation service is on `main` (PR #12 merged; issue #9 closed).
 
 ## Current objective
-Python client design is complete (ADR 0002, decisions D-016..D-019). Waiting for the user to approve ADR 0002 and the implementation phase (PD-022). No client code exists.
+Python client design is complete (ADR 0002, decisions D-016..D-019). Implementation complete: `clients/python/` with 14 unit tests + 2 integration tests passing against a live local service.
 
 ## Last meaningful milestone
 ADR 0002 written 2026-11-12 (docs only). Before that, PR #12 merged: `modules/service` on `main`, verified against the dependabot bumps (11 service tests + FX example test pass with checkstyle on).
 
 ## Next approved action
-NONE. Next proposed: implementation phase for `clients/python/` per ADR 0002 (needs PD-022).
+User reviews/merges the client PR. Then PD-025 cleanup (stale worktree and merged local branches).
 
 ## Blocked by
-PD-022 (user approval)
+NONE (waiting on user to merge the client PR)
 
 ## Accepted decision references
 - D-001 (first slice); D-003..D-006 (HTTP+JSON, Spring Boot/Java 17, number handling, modules/service); D-010..D-012 (header + checkstyle copies, copied market data, push/PR); D-013, D-014 (landing PR, Python client direction)
@@ -34,3 +34,5 @@ PD-022 (user approval)
 - FACT: PR #11 merged into the docs branch after #10 had merged to `main`, so the service was not on `main`; stacked PRs need retargeting before the base merges.
 - FACT: Verify command: `mvn -pl modules/service -am test -Dtest='FxValuation*Test,ExamplesTest#test_fxPricing*' -Dsurefire.failIfNoSpecifiedTests=false`.
 - FACT: Repo root has an untracked uv stub (`pyproject.toml`, `.python-version`, `src/strata_dhotri/`) deliberately left out of PRs; likely home for the Python client.
+- FACT: Client verify: `cd clients/python && uv run pytest` (14 pass, 2 skipped); with `STRATA_SERVICE_URL=http://localhost:8080` all 16 pass. Service start: `mvn -pl modules/service -am install -DskipTests` then `cd modules/service && mvn spring-boot:run`.
+- FACT: `uv_build` needs `[tool.uv.build-backend] module-name = "strata_dhotri"` because import name differs from the distribution name.

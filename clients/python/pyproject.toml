@@ -1,0 +1,20 @@
+[project]
+name = "strata-dhotri-client"
+version = "0.1.0"
+description = "Python client for the strata-dhotri FX valuation service"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["httpx>=0.28,<1"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["uv_build>=0.12.18,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.uv.build-backend]
+module-name = "strata_dhotri"

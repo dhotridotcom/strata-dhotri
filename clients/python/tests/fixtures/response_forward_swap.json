@@ -1,0 +1,28 @@
+{
+    "apiVersion": "v1",
+    "valuationDate": "2014-01-22",
+    "results": [
+        {
+            "id": "t1",
+            "values": {
+                "PRESENT_VALUE": [
+                    {
+                        "currency": "GBP",
+                        "amount": "87.13921197842137"
+                    }
+                ]
+            }
+        },
+        {
+            "id": "s1",
+            "values": {
+                "PRESENT_VALUE": [
+                    {
+                        "currency": "GBP",
+                        "amount": "-30.640695509545292"
+                    }
+                ]
+            }
+        }
+    ]
+}

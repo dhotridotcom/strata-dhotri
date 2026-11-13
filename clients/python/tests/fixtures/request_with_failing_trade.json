@@ -1,0 +1,3 @@
+{"valuationDate":"2014-01-22","measures":["PRESENT_VALUE"],"trades":[
+ {"id":"t1","type":"FX_SINGLE","receive":{"currency":"USD","amount":"16200.00"},"pay":{"currency":"GBP","amount":"10000"},"paymentDate":"2014-09-14"},
+ {"id":"bad","type":"FX_SINGLE","receive":{"currency":"ZAR","amount":"1000"},"pay":{"currency":"NOK","amount":"900"},"paymentDate":"2014-09-14"}]}
