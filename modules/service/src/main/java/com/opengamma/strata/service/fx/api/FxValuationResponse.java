@@ -13,8 +13,13 @@ import java.util.List;
  *
  * @param apiVersion  the API version
  * @param valuationDate  the valuation date
+ * @param marketData  the quality and source of the market data used
  * @param results  the results, in request order
  */
-public record FxValuationResponse(String apiVersion, LocalDate valuationDate, List<TradeResultDto> results) {
+public record FxValuationResponse(
+    String apiVersion,
+    LocalDate valuationDate,
+    MarketDataInfoDto marketData,
+    List<TradeResultDto> results) {
 
 }

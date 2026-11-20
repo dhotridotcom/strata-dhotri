@@ -39,6 +39,8 @@ import com.opengamma.strata.service.fx.api.FxValuationResponse;
 import com.opengamma.strata.service.fx.api.LegDto;
 import com.opengamma.strata.service.fx.api.MoneyDto;
 import com.opengamma.strata.service.fx.api.TradeDto;
+import com.opengamma.strata.service.marketdata.DataQuality;
+import com.opengamma.strata.service.marketdata.MarketDataSnapshot;
 
 /**
  * Tests {@link FxValuationService}, including parity with direct use of the Strata engine.
@@ -60,7 +62,11 @@ public class FxValuationServiceTest {
     ExampleMarketDataBuilder builder = ExampleMarketData.builder();
     MARKET_DATA = builder.buildSnapshot(DATE);
     RULES = CalculationRules.of(StandardComponents.calculationFunctions(), builder.ratesLookup(DATE));
-    SERVICE = new FxValuationService(RUNNER, RULES, MARKET_DATA, ReferenceData.standard());
+    SERVICE = new FxValuationService(
+        RUNNER,
+        RULES,
+        new MarketDataSnapshot(DATE, MARKET_DATA, builder.ratesLookup(DATE), DataQuality.SYNTHETIC, "test"),
+        ReferenceData.standard());
   }
 
   @AfterAll
