@@ -1,6 +1,6 @@
 # ADR 0003: Market data for FX valuation (sources, labelling, refresh)
 
-Status: **Partly accepted** (owner 2026-11-20: decisions 1-7 and PD-026..029, PD-031 approved as recommended, D-022; PD-030 convexity/averaging open). Nothing here is implemented. No code or contract change is made by this ADR.
+Status: **Partly accepted** (owner 2026-11-20: decisions 1-7 and PD-026..029, PD-031 approved as recommended, D-022; PD-030 resolved as D-024). Nothing here is implemented. No code or contract change is made by this ADR.
 
 ## Context
 The service (ADR 0001) values FX forwards/swaps from built-in market data: copied example zero curves for USD and GBP and a fixed GBP/USD of 1.61, valid only for valuation date 2014-01-22 (`modules/service` class `ExampleFxMarketData`). Option A of PD-017 is to supply real, recent market data so valuations are not tied to 2014.
@@ -48,7 +48,7 @@ Gap that remains: no free source of a full USD (or any) OIS/swap curve was found
 - PD-027: USD curve approach (decision 5) and whether to spend effort verifying the CME licence.
 - PD-028: GBP curve approach (decision 6); needs inspection of the BoE ZIP.
 - PD-029: FX spot approach (decision 7) and acceptance of a derived GBP/USD cross.
-- PD-030: Convexity treatment for SOFR futures nodes (none, fixed spread, or model); financial-correctness review required.
+- PD-030: Resolved (D-024): no convexity adjustment initially; SR1 uses an averaged spec; assumptions listed in D-024 are to be revisited in the testing phase.
 - PD-031: Exposing the quality label in the v1 response (contract change) versus a new version.
 
 ## Consequences

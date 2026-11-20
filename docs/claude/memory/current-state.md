@@ -6,7 +6,7 @@ Last materially updated: 2026-11-20 (market data design)
 Market data design (docs only), approved 2026-11-20 (PD-017 option A, D-021). Issue #22, project #2. Branch `docs/market-data-design` (not pushed).
 
 ## Current objective
-ADR 0003 (Proposed) written with a source terms check; PD-026..029 and PD-031 approved (D-022); PD-030 pending. No code or contract change.
+ADR 0003 (Proposed) written with a source terms check; all ADR 0003 decisions approved (D-022..D-024). No code or contract change.
 
 ## Last meaningful milestone
 2026-11-12: `clients/python/` implemented per ADR 0002. `uv run pytest` = 30 passed (28 unit, 2 integration against a locally started service; forward PV 87.13921197842137 GBP matched the fixture exactly).
@@ -15,7 +15,7 @@ ADR 0003 (Proposed) written with a source terms check; PD-026..029 and PD-031 ap
 Owner reviews ADR 0003 and decides PD-030; owner approves pushing the branch/PR. STOP before any implementation.
 
 ## Blocked by
-Owner decision PD-030
+Owner review/merge of PR #23
 
 ## Accepted decision references
 - D-001 (first slice); D-003..D-006 (HTTP+JSON, Spring Boot/Java 17, number handling, modules/service); D-010..D-012 (header + checkstyle copies, copied market data, push/PR); D-013, D-014 (landing PR, Python client direction); D-016..D-019 (client design, ADR 0002); D-020 (implementation phase approved)
