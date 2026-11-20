@@ -1,21 +1,21 @@
 # Current State
 
-Last materially updated: 2026-11-12
+Last materially updated: 2026-11-20
 
 ## Current phase
-Python client implementation (Gate 4), approved 2026-11-12 (PD-022..PD-024). Tracking: issue #14, project #2. The FX valuation service is on `main` (PR #12; issue #9 closed).
+No phase active. Python client implementation (Gate 4) is complete and merged: client PR #16 and CI PR #19 are on `main`; issue #14 closed. Dependabot PR #20 (Spring Boot 3.5.16 -> 4.1.2) also merged.
 
 ## Current objective
-Land the Python client (`clients/python/`, branch `python-client`) on `main`. Code, tests and docs are done and verified locally. PR #13 (ADR 0002) merged 2026-11-13; client PR #16 opened 2026-11-13 and awaits the user's review/merge. Open owner question: next capability (issue #15, question 2 / PD-017).
+None approved. Open owner question: next capability (issue #15 / PD-017), on hold at the user's request.
 
 ## Last meaningful milestone
 2026-11-12: `clients/python/` implemented per ADR 0002. `uv run pytest` = 30 passed (28 unit, 2 integration against a locally started service; forward PV 87.13921197842137 GBP matched the fixture exactly).
 
 ## Next approved action
-Client PR #16 is open (user approved 2026-11-13) and on project #2 as In review; user reviews and merges. Then close issue #14 and propose the next capability (PD-017). STOP for approval.
+None. STOP until the user raises PD-017. Issue #17 is a leftover duplicate (PR #18 closed) and can be closed.
 
 ## Blocked by
-NONE (waiting on the user to merge PR #13 and then the client PR)
+NONE
 
 ## Accepted decision references
 - D-001 (first slice); D-003..D-006 (HTTP+JSON, Spring Boot/Java 17, number handling, modules/service); D-010..D-012 (header + checkstyle copies, copied market data, push/PR); D-013, D-014 (landing PR, Python client direction); D-016..D-019 (client design, ADR 0002); D-020 (implementation phase approved)
