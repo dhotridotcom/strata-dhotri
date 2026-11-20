@@ -24,3 +24,4 @@
 | D-018 | Accepted | Per-trade failures as result objects with `unwrap()`; request-level and transport errors raise | User, 2026-11-12 (PD-020 A); ADR 0002 | Matches service "one bad trade does not fail others" |
 | D-019 | Accepted | Tests: MockTransport + shared fixtures + opt-in integration (`STRATA_SERVICE_URL`) | User, 2026-11-12 (PD-021 A); ADR 0002 | No running Java service needed for unit tests |
 | D-020 | Accepted | Python client implementation phase approved; issue + project item for it; delete the untracked repo-root Python stub | User, 2026-11-12 (PD-022, PD-023, PD-024) | ADR 0002 |
+| D-021 | Accepted | Next capability = market data as request input (PD-017 option A); design phase first, issue #22, ADR 0003. Constraints: single-user with automated refresh; no US Treasury proxy for USD; recent (not latest) data; record real/proxy/synthetic; separate market data component likely | User, 2026-11-20 | Removes the fixed 2014 limit |

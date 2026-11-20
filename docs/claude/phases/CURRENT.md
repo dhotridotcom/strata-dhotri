@@ -1,16 +1,19 @@
-# strata-dhotri Current Phase: none active
+# strata-dhotri Current Phase: market data design
 
 Invoke `ddc-enhance-proj` and apply the `strata-dhotri` Project Constitution.
+Approved by the user 2026-11-20 (PD-017 option A). Tracking: issue #22, project #2.
 
 ```text
-CURRENT PHASE: NONE ACTIVE — Python client implementation complete and merged (PR #16, CI PR #19)
+CURRENT PHASE: MARKET DATA DESIGN (docs only) — ADR 0003 drafted, awaiting owner decisions PD-026..PD-031
 ```
 
-## Done
-Discovery, Service Architecture (ADR 0001), Python client design (ADR 0002) and Python client implementation (`clients/python/`) are all on `main`.
+## Scope
+`docs/adr/0003-market-data.md` (sources, terms check, labelling, refresh, component boundary) and `docs/research/arr-public-data-sources.md`. Design only.
 
-## Next
-Nothing approved. PD-017 (next capability) is on hold at the user's request: do not propose or start it until the user raises it (issue #15).
+## Remaining
+1. Owner reviews ADR 0003 and decides PD-026..PD-031.
+2. Owner approves pushing branch `docs/market-data-design` and opening a PR.
+3. Any implementation needs a separate approved phase.
 
 ## Prohibitions
-No MCP, no service contract change, no new capability without an approved phase. Do not merge PRs or add the `auto-merge` label.
+No code, no service/contract change, no MCP without an approved phase. Do not merge PRs or add the `auto-merge` label.
