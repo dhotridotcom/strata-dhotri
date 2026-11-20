@@ -3,16 +3,16 @@
 Last materially updated: 2026-11-20 (market data design)
 
 ## Current phase
-Market data design (docs only), approved 2026-11-20 (PD-017 option A, D-021). Issue #22, project #2. Branch `docs/market-data-design` (not pushed).
+Market data v0 implementation (issue #24), approved 2026-11-20 (PD-032, D-026). ADR 0003 decisions D-022..D-025 are on `main` (PR #23) or in the docs PR for D-025.
 
 ## Current objective
-ADR 0003 (Proposed) written with a source terms check; all ADR 0003 decisions approved (D-022..D-024). No code or contract change.
+Snapshot interface + rolled 2014 curves (SYNTHETIC) + quality label in `modules/service`; no real sources.
 
 ## Last meaningful milestone
 2026-11-12: `clients/python/` implemented per ADR 0002. `uv run pytest` = 30 passed (28 unit, 2 integration against a locally started service; forward PV 87.13921197842137 GBP matched the fixture exactly).
 
 ## Next approved action
-Owner reviews and merges PR #23. STOP before any implementation; a separate phase must be approved first.
+Implement v0 on a feature branch, run service tests, then ask before push/PR.
 
 ## Blocked by
 Owner review/merge of PR #23
