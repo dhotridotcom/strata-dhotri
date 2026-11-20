@@ -8,7 +8,7 @@ The service (ADR 0001) values FX forwards/swaps from built-in market data: copie
 Owner constraints (2026-11-20):
 - Single-user framing, but data refresh must be automated (minimal manual action).
 - Data should be recent, not necessarily latest; historical valuations and t-1, t-1w, t-1m snapshots are fine.
-- Do not use US Treasury yields as a proxy for the USD curve.
+- (Superseded by D-025) Do not use US Treasury yields as a proxy for the USD curve.
 - Record where data is real, proxied or synthetic, and use that record to drive later decisions.
 - A separate market data component to encapsulate sourcing and workarounds is the likely path.
 
@@ -26,7 +26,7 @@ Verified by fetching on 2026-11-20 unless marked unverified. Terms were read fro
 | GBP discount curve | BoE OIS curve archive (`oisddata.zip` daily, `oismonthedata.zip` monthly) | Page verified; ZIP contents not inspected | Spreadsheet archive, no API. FAQ: "no objection to electronic storage" if copyright conditions are followed; data subject to revision; published about noon next business day (daily) or by the second working day of the month (monthly). Sources cited include Bloomberg, so third-party copyright applies. Whether the daily file is the spot curve is not stated. |
 | FX spot (EUR crosses, GBP/USD via EUR) | ECB euro reference rates (Data API `EXR/D.USD.EUR.SP00.A`, `D.GBP.EUR.SP00.A`) | **Unverified**: both endpoints returned HTTP 503 twice | ECB page: updated each TARGET day around 16:00 CET; "for information purposes only"; free use with citation. Retry before relying on it. |
 | Aggregator | FRED API | Terms conflict | General legal terms prohibit storing, caching or archiving FRED content, while the licence allows personal downloads. Not resolvable without a human reading the full text. Use only as a non-storing fallback, if at all. |
-| USD curve proxy | US Treasury par yields | **Rejected** by the owner | Disconnected from swap rates lately. |
+| USD curve proxy | US Treasury par yields (public; 2Y, 5Y, 7Y, 10Y, 20Y, 30Y) | **Accepted as PROXY (D-025, reverses the earlier rejection)** when combined with asset swap (ASW) spreads to imply swap levels | ASW spreads have no free source: the owner will supply spreads for a few days and a constant assumption will be derived and labelled SYNTHETIC. Treasury endpoint not yet tested. |
 
 Gap that remains: no free source of a full USD (or any) OIS/swap curve was found. Any curve point not sourced from a verified free instrument must be labelled synthetic.
 
@@ -56,3 +56,11 @@ Gap that remains: no free source of a full USD (or any) OIS/swap curve was found
 - Results may include SYNTHETIC inputs; this is explicit rather than hidden.
 - Source licences, endpoints and series codes are configuration, not code, so changes in providers do not touch pricing logic.
 - Residual risks: unverified CME and ECB access, BoE series code and archive layout, FRED terms ambiguity, and the absence of a free full OIS curve.
+
+## Addendum 2026-11-20 (D-025)
+Owner decisions:
+1. Treasury (and similar government) yields are allowed as PROXY curve inputs, with ASW spreads applied to imply swap levels. Spreads are owner-supplied for a few days, then held constant as a documented assumption. Government data is public and easier to source than swap data.
+2. Curves must extend to at least 10 years: other asset classes will follow FX, so FX-only horizons are not the design limit.
+3. The built-in curves are understood to be LIBOR-derived. LIBOR has ceased, so any real data must be ARR-based (SOFR, SONIA, etc.). Rolled copies of the 2014 curves are legacy and SYNTHETIC.
+4. Start by rolling the existing data to a recent date behind the snapshot interface so work is not blocked on sourcing; replace pieces with real sources incrementally. This direction needs an approved implementation phase before any code.
+5. Crude fallback if futures data is not licensed: ARR fixings for the near past (one to two years where available), then Treasury yields minus assumed ASW spreads at 2Y, 5Y, 7Y, 10Y, 20Y, 30Y, interpolated; fixings used as forward path only for historical dates and labelled as look-ahead.
