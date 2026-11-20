@@ -12,7 +12,7 @@ ADR 0003 (Proposed) written with a source terms check; all ADR 0003 decisions ap
 2026-11-12: `clients/python/` implemented per ADR 0002. `uv run pytest` = 30 passed (28 unit, 2 integration against a locally started service; forward PV 87.13921197842137 GBP matched the fixture exactly).
 
 ## Next approved action
-Owner reviews ADR 0003 and decides PD-030; owner approves pushing the branch/PR. STOP before any implementation.
+Owner reviews and merges PR #23. STOP before any implementation; a separate phase must be approved first.
 
 ## Blocked by
 Owner review/merge of PR #23
