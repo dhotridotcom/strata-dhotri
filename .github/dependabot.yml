@@ -16,3 +16,7 @@ updates:
   - dependency-name: org.openjfx:javafx-controls
     versions:
     - ">= 12.a"
+  # the service targets Spring Boot 3.5 (Jackson 2); Boot 4 needs a deliberate migration (Jackson 3 packages)
+  - dependency-name: org.springframework.boot:*
+    update-types:
+    - version-update:semver-major
