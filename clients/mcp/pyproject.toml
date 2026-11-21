@@ -1,0 +1,31 @@
+[project]
+name = "strata-dhotri-mcp"
+version = "0.1.0"
+description = "MCP server (stdio) exposing the strata-dhotri FX valuation service as a tool"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "mcp==2.3.0",
+    "strata-dhotri-client",
+]
+
+[project.scripts]
+strata-dhotri-mcp = "strata_dhotri_mcp.server:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[tool.uv.sources]
+strata-dhotri-client = { path = "../python", editable = true }
+
+[tool.uv.build-backend]
+module-name = "strata_dhotri_mcp"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[build-system]
+requires = ["uv_build>=0.12.18,<0.13.0"]
+build-backend = "uv_build"

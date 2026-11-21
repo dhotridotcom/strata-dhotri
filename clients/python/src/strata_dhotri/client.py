@@ -10,7 +10,7 @@ from typing import Any
 import httpx
 
 from strata_dhotri.errors import FieldError, ServiceUnavailable, UnexpectedResponse, ValidationError
-from strata_dhotri.models import FxTrade, Money, TradeFailure, TradeResult, ValuationResponse
+from strata_dhotri.models import FxTrade, MarketDataInfo, Money, TradeFailure, TradeResult, ValuationResponse
 
 API_VERSION = "v1"
 _PATH = "/v1/fx/valuations"
@@ -94,13 +94,20 @@ def _parse_response(response: httpx.Response, requested_ids: list[str]) -> Valua
             raise UnexpectedResponse(f"unsupported apiVersion {body['apiVersion']!r}, expected {API_VERSION!r}")
         results = tuple(_parse_result(item) for item in body["results"])
         valuation_date = date.fromisoformat(body["valuationDate"])
+        market_data = _parse_market_data(body.get("marketData"))
     except UnexpectedResponse:
         raise
     except (ValueError, KeyError, TypeError, AttributeError, InvalidOperation) as exc:
         raise UnexpectedResponse(f"response does not match the v1 contract: {exc!r}") from exc
     if [r.id for r in results] != requested_ids:
         raise UnexpectedResponse("result ids do not match the requested trade ids and order")
-    return ValuationResponse(API_VERSION, valuation_date, results)
+    return ValuationResponse(API_VERSION, valuation_date, results, market_data)
+
+
+def _parse_market_data(item: Any) -> MarketDataInfo | None:
+    if item is None:
+        return None
+    return MarketDataInfo(str(item["quality"]), str(item["source"]), date.fromisoformat(item["asOf"]))
 
 
 def _parse_result(item: dict[str, Any]) -> TradeResult:

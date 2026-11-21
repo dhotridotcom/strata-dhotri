@@ -4,12 +4,14 @@ on:
   pull_request:
     paths:
       - "clients/python/**"
+      - "clients/mcp/**"
       - "modules/service/**"
       - ".github/workflows/python-client.yml"
   push:
     branches: [main]
     paths:
       - "clients/python/**"
+      - "clients/mcp/**"
       - "modules/service/**"
       - ".github/workflows/python-client.yml"
 
@@ -46,6 +48,12 @@ jobs:
 
       - name: Unit and integration tests
         working-directory: clients/python
+        env:
+          STRATA_SERVICE_URL: http://localhost:8080
+        run: uv run --locked pytest -v -rs
+
+      - name: MCP server unit and stdio tests
+        working-directory: clients/mcp
         env:
           STRATA_SERVICE_URL: http://localhost:8080
         run: uv run --locked pytest -v -rs
