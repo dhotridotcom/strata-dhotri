@@ -129,6 +129,6 @@ If existing conventions are insufficient, propose the smallest suitable memory a
 
 ## 11. Current roadmap status
 
-No phase is active: Discovery and Service Architecture are approved and the first slice is implemented; the Python client design phase is next, pending approval (see phases/CURRENT.md).
+Service (stage 1) and Python client (stage 2) are implemented. Market data work is deferred. The MCP design phase (stage 3, docs only) is active; see phases/CURRENT.md.
 
 Detailed instructions for the current phase live in the separate current-phase artefact and should be replaced when the project advances to the next gate.

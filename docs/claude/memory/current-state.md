@@ -1,24 +1,25 @@
 # Current State
 
-Last materially updated: 2026-11-20 (market data design)
+Last materially updated: 2026-11-21 (market data deferred; MCP design opened)
 
 ## Current phase
-Market data design (docs only), approved 2026-11-20 (PD-017 option A, D-021). Issue #22, project #2. Branch `docs/market-data-design` (not pushed).
+MCP design (docs only), approved 2026-11-21 (D-029). Market data is deferred (D-028).
 
 ## Current objective
-ADR 0003 (Proposed) written with a source terms check; all ADR 0003 decisions approved (D-022..D-024). No code or contract change.
+ADR 0004 decisions approved (D-030). Awaiting owner approval of an MCP implementation phase. No code yet.
 
 ## Last meaningful milestone
-2026-11-12: `clients/python/` implemented per ADR 0002. `uv run pytest` = 30 passed (28 unit, 2 integration against a locally started service; forward PV 87.13921197842137 GBP matched the fixture exactly).
+2026-11-21: market data v0 (rolled SYNTHETIC curves behind a snapshot interface, quality label in the v1 response) verified end to end on the combined branches: build and checkstyle clean, 14 service tests, live HTTP checks, 30 Python client tests. PR #26 (Boot pin) and PR #27 (v0) merged 2026-11-21; PR #25 (docs) merges after this commit; issue #24 closed.
+Earlier: 2026-11-12 `clients/python/` implemented per ADR 0002.
 
 ## Next approved action
-Owner reviews and merges PR #23. STOP before any implementation; a separate phase must be approved first.
+Ask the owner to approve an MCP implementation phase (D-030 approved the design only).
 
 ## Blocked by
-Owner review/merge of PR #23
+Owner approval of an MCP implementation phase.
 
 ## Accepted decision references
-- D-001 (first slice); D-003..D-006 (HTTP+JSON, Spring Boot/Java 17, number handling, modules/service); D-010..D-012 (header + checkstyle copies, copied market data, push/PR); D-013, D-014 (landing PR, Python client direction); D-016..D-019 (client design, ADR 0002); D-020 (implementation phase approved)
+- D-001 (first slice); D-003..D-006 (HTTP+JSON, Spring Boot/Java 17, number handling, modules/service); D-010..D-012 (header + checkstyle copies, copied market data, push/PR); D-013, D-014 (landing PR, Python client direction); D-016..D-019 (client design, ADR 0002); D-020 (implementation phase approved); D-021..D-027 (market data); D-028 (market data deferred); D-029 (MCP design phase)
 
 ## Important non-obvious findings
 - FACT: Maven multi-module build, `maven.compiler.release=8` (service module overrides to 17), CI on JDK 8/11/17/21 (`.circleci`). No `.github/workflows`.
@@ -40,3 +41,4 @@ Owner review/merge of PR #23
 - FACT: GitHub project #2 is the primary progress view (user, 2026-11-13): README + description set, status updates posted (ON_TRACK 2026-11-13), owner decisions are issues labelled `question` (issue #15 = open client PR + PD-017 next capability). Update the project status and these issues instead of relying on chat. Auto-add/auto-Done workflows can only be set in the project UI.
 - FACT: Free sources checked 2026-11-20 (see ADR 0003): NY Fed SOFR API works and permits storage with attribution; BoE series IUDERB6 invalid; ECB data API returned 503; CME licence not verified; FRED terms conflict on storage. Strata already has OvernightFutureCurveNode, USD_SOFR_*_IMM_CME specs and RatesCurveCalibrator; no convexity adjustment in the overnight future pricer.
 - FACT: Suspected defect (not fixed): Strata `StandardOvernightFutureContractSpecs.USD_SOFR_1M_IMM_CME` uses `COMPOUNDED`; CME Rulebook ch. 461 confirms SR1 averages (D-023); the spec is therefore a confirmed defect, still unfixed. `AVERAGED_DAILY` exists in the same file for other specs.
+- FACT: Spring Boot 4.x moves Jackson to `tools.jackson`; `modules/service` targets Boot 3.5.16 (Jackson 2). PR #26 reverts the bump; market data v0 is PR #27 (issue #24). Both await the owner's review/merge.

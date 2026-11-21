@@ -1,19 +1,20 @@
-# strata-dhotri Current Phase: market data design
+# strata-dhotri Current Phase: MCP design (docs only)
 
 Invoke `ddc-enhance-proj` and apply the `strata-dhotri` Project Constitution.
-Approved by the user 2026-11-20 (PD-017 option A). Tracking: issue #22, project #2.
+Approved by the user 2026-11-21 (D-029; PD-017 option C, project.md section 3 stage 3). Tracking: issue #28, project #2.
 
 ```text
-CURRENT PHASE: MARKET DATA DESIGN (docs only) — ADR 0003 drafted, all ADR 0003 decisions approved (D-022..D-024); PR #23 awaiting review
+CURRENT PHASE: MCP DESIGN (docs only) — ADR 0004 accepted (D-030); STOP for owner approval of an implementation phase before any code
 ```
 
-## Scope
-`docs/adr/0003-market-data.md` (sources, terms check, labelling, refresh, component boundary) and `docs/research/arr-public-data-sources.md`. Design only.
+## Context
+Market data work is deferred (D-028). Market data v0 (rolled SYNTHETIC curves, PR #27) is complete and verified end to end and merged (PR #27) along with the Spring Boot pin (PR #26); this docs PR is #25. The Python client (ADR 0002) is already on `main`.
 
-## Remaining
-1. Owner reviews and merges PR #23.
-2. Owner approves pushing branch `docs/market-data-design` and opening a PR.
-3. Any implementation needs a separate approved phase.
+## Scope
+`docs/adr/0004-mcp.md`: which service capabilities to expose through MCP, where the MCP server lives, transport, tool surface, error mapping, authentication. Design only.
+
+## Out of scope
+Any code, any change to the service contract (ADR 0001), real market data sources (deferred), agent workflows.
 
 ## Prohibitions
-No code, no service/contract change, no MCP without an approved phase. Do not merge PRs or add the `auto-merge` label.
+No code or contract change. Do not merge PRs or add `auto-merge`. Ask before pushing or opening a PR.
