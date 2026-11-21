@@ -1,24 +1,24 @@
 # Current State
 
-Last materially updated: 2026-11-21 (MCP v0 merged)
+Last materially updated: 2026-11-21 (measures design opened)
 
 ## Current phase
-No phase active. MCP v0 (issue #29, PR #30) merged 2026-11-21. Market data is deferred (D-028).
+Measures design (docs only), approved 2026-11-21 (D-032), issue #32. Market data deferred (D-028).
 
 ## Current objective
-None approved. Candidates: register the MCP server in the owner's Claude/desktop config (owner said not yet), reopen market data (PD-033, source checks), more FX measures (PD-017 option B), agents (PROJECT.md stage 4), a merge-policy decision for Mergify (`build` check + approval requirement).
+ADR 0005 drafted with experiment evidence; awaiting owner decisions PD-039..PD-044. No code.
 
 ## Last meaningful milestone
 2026-11-21: PR #30 merged: client surfaces `marketData` quality; `clients/mcp` stdio server (`mcp==2.3.0`, tool `value_fx_trades`); CI runs MCP tests. 15 MCP + 33 client tests green on GitHub and locally against the live service.
 
 ## Next approved action
-None. Ask the owner what to take up next.
+Owner reviews ADR 0005 (PD-039..PD-044); ask before pushing or opening a PR.
 
 ## Blocked by
-Owner direction.
+Owner decisions on ADR 0005.
 
 ## Accepted decision references
-- D-001 (first slice); D-003..D-006 (HTTP+JSON, Spring Boot/Java 17, number handling, modules/service); D-010..D-012 (header + checkstyle copies, copied market data, push/PR); D-013, D-014 (landing PR, Python client direction); D-016..D-019 (client design, ADR 0002); D-020 (implementation phase approved); D-021..D-027 (market data); D-028 (market data deferred); D-029..D-031 (MCP design, ADR 0004 approved, implementation phase)
+- D-001 (first slice); D-003..D-006 (HTTP+JSON, Spring Boot/Java 17, number handling, modules/service); D-010..D-012 (header + checkstyle copies, copied market data, push/PR); D-013, D-014 (landing PR, Python client direction); D-016..D-019 (client design, ADR 0002); D-020 (implementation phase approved); D-021..D-027 (market data); D-028 (market data deferred); D-029..D-031 (MCP design, ADR 0004 approved, implementation phase); D-032 (measures design)
 
 ## Important non-obvious findings
 - FACT: Maven multi-module build, `maven.compiler.release=8` (service module overrides to 17), CI on JDK 8/11/17/21 (`.circleci`). No `.github/workflows`.
