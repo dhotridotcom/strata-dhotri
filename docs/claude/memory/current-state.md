@@ -1,24 +1,25 @@
 # Current State
 
-Last materially updated: 2026-11-20 (market data design)
+Last materially updated: 2026-11-21 (market data deferred; MCP design opened)
 
 ## Current phase
-Market data v0 implementation (issue #24), approved 2026-11-20 (PD-032, D-026). ADR 0003 decisions D-022..D-025 are on `main` (PR #23) or in the docs PR for D-025.
+MCP design (docs only), approved 2026-11-21 (D-029). Market data is deferred (D-028).
 
 ## Current objective
-Snapshot interface + rolled 2014 curves (SYNTHETIC) + quality label in `modules/service`; no real sources.
+Draft ADR 0004 (`docs/adr/0004-mcp.md`) and stop for owner approval of its decisions. No code or contract change.
 
 ## Last meaningful milestone
-2026-11-12: `clients/python/` implemented per ADR 0002. `uv run pytest` = 30 passed (28 unit, 2 integration against a locally started service; forward PV 87.13921197842137 GBP matched the fixture exactly).
+2026-11-21: market data v0 (rolled SYNTHETIC curves behind a snapshot interface, quality label in the v1 response) verified end to end on the combined branches: build and checkstyle clean, 14 service tests, live HTTP checks, 30 Python client tests. Awaiting owner merge of PR #26 (Boot pin, first), PR #27 (v0), PR #25 (docs); issue #24 closes after #27 merges.
+Earlier: 2026-11-12 `clients/python/` implemented per ADR 0002.
 
 ## Next approved action
-Implement v0 on a feature branch, run service tests, then ask before push/PR.
+Draft ADR 0004 on this docs branch; ask before pushing or opening a PR.
 
 ## Blocked by
-Owner review/merge of PR #23
+Nothing for the design draft. Owner merges of #26/#27/#25 are pending but do not block docs work.
 
 ## Accepted decision references
-- D-001 (first slice); D-003..D-006 (HTTP+JSON, Spring Boot/Java 17, number handling, modules/service); D-010..D-012 (header + checkstyle copies, copied market data, push/PR); D-013, D-014 (landing PR, Python client direction); D-016..D-019 (client design, ADR 0002); D-020 (implementation phase approved)
+- D-001 (first slice); D-003..D-006 (HTTP+JSON, Spring Boot/Java 17, number handling, modules/service); D-010..D-012 (header + checkstyle copies, copied market data, push/PR); D-013, D-014 (landing PR, Python client direction); D-016..D-019 (client design, ADR 0002); D-020 (implementation phase approved); D-021..D-027 (market data); D-028 (market data deferred); D-029 (MCP design phase)
 
 ## Important non-obvious findings
 - FACT: Maven multi-module build, `maven.compiler.release=8` (service module overrides to 17), CI on JDK 8/11/17/21 (`.circleci`). No `.github/workflows`.

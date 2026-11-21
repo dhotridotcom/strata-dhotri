@@ -1,17 +1,20 @@
-# strata-dhotri Current Phase: market data v0 (implementation)
+# strata-dhotri Current Phase: MCP design (docs only)
 
 Invoke `ddc-enhance-proj` and apply the `strata-dhotri` Project Constitution.
-Approved by the user 2026-11-20 (PD-032, D-026). Tracking: issue #24, project #2.
+Approved by the user 2026-11-21 (D-029; PD-017 option C, project.md section 3 stage 3).
 
 ```text
-CURRENT PHASE: MARKET DATA V0 — snapshot interface + rolled data + quality label
+CURRENT PHASE: MCP DESIGN (docs only) — ADR 0004 draft; STOP for owner approval of its decisions before any code
 ```
 
+## Context
+Market data work is deferred (D-028). Market data v0 (rolled SYNTHETIC curves, PR #27) is complete and verified end to end but awaits owner merge, as do PR #26 (Spring Boot pin) and PR #25 (docs). The Python client (ADR 0002) is already on `main`.
+
 ## Scope
-Snapshot interface with REAL/PROXY/SYNTHETIC quality; rolled 2014 curves re-dated by tenor to a configured date (default 2026-11-19), labelled SYNTHETIC/legacy; service accepts that date; response shows weakest quality (additive field on v1 unless a new version is approved); tests. Roll date and FX 1.61 are placeholders.
+`docs/adr/0004-mcp.md`: which service capabilities to expose through MCP, where the MCP server lives, transport, tool surface, error mapping, authentication. Design only.
 
 ## Out of scope
-Real data sources (NY Fed, ECB, BoE, CME, Treasury), ASW spreads (PD-033), other contract changes, edits to Strata classes, MCP.
+Any code, any change to the service contract (ADR 0001), real market data sources (deferred), agent workflows.
 
 ## Prohibitions
-No change to financial semantics. Do not merge PRs or add `auto-merge`. Ask before pushing.
+No code or contract change. Do not merge PRs or add `auto-merge`. Ask before pushing or opening a PR.
