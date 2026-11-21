@@ -8,7 +8,7 @@ CURRENT PHASE: MCP DESIGN (docs only) — ADR 0004 accepted (D-030); STOP for ow
 ```
 
 ## Context
-Market data work is deferred (D-028). Market data v0 (rolled SYNTHETIC curves, PR #27) is complete and verified end to end but awaits owner merge, as do PR #26 (Spring Boot pin) and PR #25 (docs). The Python client (ADR 0002) is already on `main`.
+Market data work is deferred (D-028). Market data v0 (rolled SYNTHETIC curves, PR #27) is complete and verified end to end and merged (PR #27) along with the Spring Boot pin (PR #26); this docs PR is #25. The Python client (ADR 0002) is already on `main`.
 
 ## Scope
 `docs/adr/0004-mcp.md`: which service capabilities to expose through MCP, where the MCP server lives, transport, tool surface, error mapping, authentication. Design only.

@@ -9,14 +9,14 @@ MCP design (docs only), approved 2026-11-21 (D-029). Market data is deferred (D-
 ADR 0004 decisions approved (D-030). Awaiting owner approval of an MCP implementation phase. No code yet.
 
 ## Last meaningful milestone
-2026-11-21: market data v0 (rolled SYNTHETIC curves behind a snapshot interface, quality label in the v1 response) verified end to end on the combined branches: build and checkstyle clean, 14 service tests, live HTTP checks, 30 Python client tests. Awaiting owner merge of PR #26 (Boot pin, first), PR #27 (v0), PR #25 (docs); issue #24 closes after #27 merges.
+2026-11-21: market data v0 (rolled SYNTHETIC curves behind a snapshot interface, quality label in the v1 response) verified end to end on the combined branches: build and checkstyle clean, 14 service tests, live HTTP checks, 30 Python client tests. PR #26 (Boot pin) and PR #27 (v0) merged 2026-11-21; PR #25 (docs) merges after this commit; issue #24 closed.
 Earlier: 2026-11-12 `clients/python/` implemented per ADR 0002.
 
 ## Next approved action
 Ask the owner to approve an MCP implementation phase (D-030 approved the design only).
 
 ## Blocked by
-Nothing for the design draft. Owner merges of #26/#27/#25 are pending but do not block docs work.
+Owner approval of an MCP implementation phase.
 
 ## Accepted decision references
 - D-001 (first slice); D-003..D-006 (HTTP+JSON, Spring Boot/Java 17, number handling, modules/service); D-010..D-012 (header + checkstyle copies, copied market data, push/PR); D-013, D-014 (landing PR, Python client direction); D-016..D-019 (client design, ADR 0002); D-020 (implementation phase approved); D-021..D-027 (market data); D-028 (market data deferred); D-029 (MCP design phase)
