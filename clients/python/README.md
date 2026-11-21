@@ -10,8 +10,8 @@ from strata_dhotri import StrataClient, Money, FxForward, FxSwap, FxLeg
 with StrataClient("http://localhost:8080") as client:
     response = client.value_fx(
         [FxForward("t1", receive=Money("USD", "16200.00"), pay=Money("GBP", "10000"),
-                   payment_date=date(2014, 9, 14))],
-        valuation_date=date(2014, 1, 22),   # the only date the service supports today
+                   payment_date=date(2027, 9, 14))],
+        valuation_date=date(2026, 11, 19),   # the date the service is configured for (strata.market-data.valuation-date)
     )
     for result in response.results:
         if result.ok:

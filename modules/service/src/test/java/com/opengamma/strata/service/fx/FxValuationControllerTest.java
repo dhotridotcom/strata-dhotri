@@ -34,14 +34,16 @@ public class FxValuationControllerTest {
   @Test
   void valid_acceptsStringAndNumberAmounts_returnsStringAmounts() throws Exception {
     String body = """
-        {"valuationDate":"2014-01-22","measures":["PRESENT_VALUE"],"trades":[
+        {"valuationDate":"2026-11-19","measures":["PRESENT_VALUE"],"trades":[
           {"id":"t1","type":"FX_SINGLE",
            "receive":{"currency":"USD","amount":"16200.00"},
            "pay":{"currency":"GBP","amount":10000},
-           "paymentDate":"2014-09-14"}]}""";
+           "paymentDate":"2027-09-14"}]}""";
     mvc.perform(post(URL).contentType(MediaType.APPLICATION_JSON).content(body))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.apiVersion").value("v1"))
+        .andExpect(jsonPath("$.marketData.quality").value("SYNTHETIC"))
+        .andExpect(jsonPath("$.marketData.asOf").value("2026-11-19"))
         .andExpect(jsonPath("$.results[0].id").value("t1"))
         .andExpect(jsonPath("$.results[0].error").doesNotExist())
         .andExpect(jsonPath("$.results[0].values.PRESENT_VALUE[0].currency").isString())
@@ -55,7 +57,7 @@ public class FxValuationControllerTest {
           {"id":"t1","type":"FX_SINGLE",
            "receive":{"currency":"USD","amount":"0"},
            "pay":{"currency":"GBP","amount":"10"},
-           "paymentDate":"2014-09-14"}]}""";
+           "paymentDate":"2027-09-14"}]}""";
     mvc.perform(post(URL).contentType(MediaType.APPLICATION_JSON).content(body))
         .andExpect(status().isBadRequest())
         .andExpect(content().contentTypeCompatibleWith("application/problem+json"))

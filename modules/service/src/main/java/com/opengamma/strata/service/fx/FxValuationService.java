@@ -34,9 +34,11 @@ import com.opengamma.strata.service.fx.api.ErrorDto;
 import com.opengamma.strata.service.fx.api.FxValuationRequest;
 import com.opengamma.strata.service.fx.api.FxValuationResponse;
 import com.opengamma.strata.service.fx.api.LegDto;
+import com.opengamma.strata.service.fx.api.MarketDataInfoDto;
 import com.opengamma.strata.service.fx.api.MoneyDto;
 import com.opengamma.strata.service.fx.api.TradeDto;
 import com.opengamma.strata.service.fx.api.TradeResultDto;
+import com.opengamma.strata.service.marketdata.MarketDataSnapshot;
 
 /**
  * The FX valuation use case: maps a request onto the Strata calculation engine.
@@ -52,6 +54,7 @@ public final class FxValuationService {
 
   private final CalculationRunner runner;
   private final CalculationRules rules;
+  private final MarketDataSnapshot snapshot;
   private final MarketData marketData;
   private final ReferenceData refData;
   private final FxValuationValidator validator;
@@ -61,20 +64,21 @@ public final class FxValuationService {
    *
    * @param runner  the calculation runner, whose lifecycle is owned by the caller
    * @param rules  the calculation rules
-   * @param marketData  the market data snapshot, whose valuation date is the only one supported
+   * @param snapshot  the market data snapshot, whose valuation date is the only one supported
    * @param refData  the reference data
    */
   public FxValuationService(
       CalculationRunner runner,
       CalculationRules rules,
-      MarketData marketData,
+      MarketDataSnapshot snapshot,
       ReferenceData refData) {
 
     this.runner = runner;
     this.rules = rules;
-    this.marketData = marketData;
+    this.snapshot = snapshot;
+    this.marketData = snapshot.marketData();
     this.refData = refData;
-    this.validator = new FxValuationValidator(marketData.getValuationDate());
+    this.validator = new FxValuationValidator(snapshot.valuationDate());
   }
 
   /**
@@ -115,7 +119,9 @@ public final class FxValuationService {
         out.add(toResult(id, results.get(row++, 0)));
       }
     }
-    return new FxValuationResponse(API_VERSION, request.valuationDate(), out);
+    MarketDataInfoDto info = new MarketDataInfoDto(
+        snapshot.quality().name(), snapshot.source(), snapshot.valuationDate());
+    return new FxValuationResponse(API_VERSION, request.valuationDate(), info, out);
   }
 
   //-------------------------------------------------------------------------
