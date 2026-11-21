@@ -4,7 +4,7 @@ Invoke `ddc-enhance-proj` and apply the `strata-dhotri` Project Constitution.
 Approved by the user 2026-11-21 (D-029; PD-017 option C, project.md section 3 stage 3). Tracking: issue #28, project #2.
 
 ```text
-CURRENT PHASE: MCP DESIGN (docs only) — ADR 0004 draft; STOP for owner approval of its decisions before any code
+CURRENT PHASE: MCP DESIGN (docs only) — ADR 0004 accepted (D-030); STOP for owner approval of an implementation phase before any code
 ```
 
 ## Context

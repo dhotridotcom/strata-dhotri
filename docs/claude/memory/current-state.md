@@ -6,14 +6,14 @@ Last materially updated: 2026-11-21 (market data deferred; MCP design opened)
 MCP design (docs only), approved 2026-11-21 (D-029). Market data is deferred (D-028).
 
 ## Current objective
-Draft ADR 0004 (`docs/adr/0004-mcp.md`) and stop for owner approval of its decisions. No code or contract change.
+ADR 0004 decisions approved (D-030). Awaiting owner approval of an MCP implementation phase. No code yet.
 
 ## Last meaningful milestone
 2026-11-21: market data v0 (rolled SYNTHETIC curves behind a snapshot interface, quality label in the v1 response) verified end to end on the combined branches: build and checkstyle clean, 14 service tests, live HTTP checks, 30 Python client tests. Awaiting owner merge of PR #26 (Boot pin, first), PR #27 (v0), PR #25 (docs); issue #24 closes after #27 merges.
 Earlier: 2026-11-12 `clients/python/` implemented per ADR 0002.
 
 ## Next approved action
-Draft ADR 0004 on this docs branch; ask before pushing or opening a PR.
+Ask the owner to approve an MCP implementation phase (D-030 approved the design only).
 
 ## Blocked by
 Nothing for the design draft. Owner merges of #26/#27/#25 are pending but do not block docs work.
