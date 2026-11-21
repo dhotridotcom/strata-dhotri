@@ -1,21 +1,21 @@
 # Current State
 
-Last materially updated: 2026-11-21 (MCP v0 implemented on feature/mcp-v0, not yet pushed)
+Last materially updated: 2026-11-21 (MCP v0 merged)
 
 ## Current phase
-MCP v0 implementation (issue #29), approved 2026-11-21 (D-031). Design is ADR 0004 (D-030). Market data is deferred (D-028).
+No phase active. MCP v0 (issue #29, PR #30) merged 2026-11-21. Market data is deferred (D-028).
 
 ## Current objective
-Client surfaces `marketData` quality; `clients/mcp` stdio server with one read-only `value_fx_trades` tool; tests; README. No service or contract change.
+None approved. Candidates: register the MCP server in the owner's Claude/desktop config (owner said not yet), reopen market data (PD-033, source checks), more FX measures (PD-017 option B), agents (PROJECT.md stage 4), a merge-policy decision for Mergify (`build` check + approval requirement).
 
 ## Last meaningful milestone
-2026-11-21: PRs #25, #26, #27 merged (market data v0 SYNTHETIC curves, Spring Boot pin to 3.5.16, ADR 0003/0004 and decisions). Verified end to end before merge: 14 service tests, live HTTP checks, 30 Python client tests.
+2026-11-21: PR #30 merged: client surfaces `marketData` quality; `clients/mcp` stdio server (`mcp==2.3.0`, tool `value_fx_trades`); CI runs MCP tests. 15 MCP + 33 client tests green on GitHub and locally against the live service.
 
 ## Next approved action
-Implement on branch `feature/mcp-v0`, run tests, then ask before push/PR.
+None. Ask the owner what to take up next.
 
 ## Blocked by
-Nothing.
+Owner direction.
 
 ## Accepted decision references
 - D-001 (first slice); D-003..D-006 (HTTP+JSON, Spring Boot/Java 17, number handling, modules/service); D-010..D-012 (header + checkstyle copies, copied market data, push/PR); D-013, D-014 (landing PR, Python client direction); D-016..D-019 (client design, ADR 0002); D-020 (implementation phase approved); D-021..D-027 (market data); D-028 (market data deferred); D-029..D-031 (MCP design, ADR 0004 approved, implementation phase)
