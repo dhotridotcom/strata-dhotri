@@ -193,7 +193,10 @@ def create_server(client: StrataClient) -> MCPServer:
             raise ToolError(f"the valuation service is unavailable: {exc}") from exc
         except StrataError as exc:
             raise ToolError(f"unexpected service response: {exc}") from exc
-        return _to_output(response)
+        try:
+            return _to_output(response)
+        except StrataError as exc:  # e.g. a successful trade without exactly one present value
+            raise ToolError(f"unexpected service response: {exc}") from exc
 
     return server
 

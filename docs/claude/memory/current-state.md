@@ -1,6 +1,6 @@
 # Current State
 
-Last materially updated: 2026-11-21 (market data deferred; MCP design opened)
+Last materially updated: 2026-11-21 (MCP v0 implemented on feature/mcp-v0, not yet pushed)
 
 ## Current phase
 MCP v0 implementation (issue #29), approved 2026-11-21 (D-031). Design is ADR 0004 (D-030). Market data is deferred (D-028).
