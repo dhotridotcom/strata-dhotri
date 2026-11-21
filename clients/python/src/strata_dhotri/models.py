@@ -125,12 +125,29 @@ class TradeResult:
 
 
 @dataclass(frozen=True)
+class MarketDataInfo:
+    """Provenance of the market data behind a valuation.
+
+    ``quality`` is ``REAL``, ``PROXY`` or ``SYNTHETIC`` (the service's own label). A
+    ``SYNTHETIC`` or ``PROXY`` value is not a market quote.
+    """
+
+    quality: str
+    source: str
+    as_of: date
+
+
+@dataclass(frozen=True)
 class ValuationResponse:
-    """The service's answer to one valuation request. ``results`` follow request order."""
+    """The service's answer to one valuation request. ``results`` follow request order.
+
+    ``market_data`` is ``None`` only when the service did not send the (additive) field.
+    """
 
     api_version: str
     valuation_date: date
     results: tuple[TradeResult, ...]
+    market_data: MarketDataInfo | None = None
 
     def by_id(self, trade_id: str) -> TradeResult:
         for result in self.results:

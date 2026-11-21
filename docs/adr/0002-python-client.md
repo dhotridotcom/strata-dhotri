@@ -66,3 +66,6 @@ clients/python/
 
 ## Implementation record (2026-11-12, issue #14)
 Implemented as designed in `clients/python/`, with no change to the sketch. `uv run pytest` there: 30 tests pass — 28 unit tests on `MockTransport` and 2 integration tests against a locally started service. The integration run matched the recorded fixture exactly (forward USD 16,200 / GBP 10,000 paying 2014-09-14: PV `87.13921197842137` GBP).
+
+## Addendum 2026-11-21 (D-030, D-031)
+`ValuationResponse` gains an optional `market_data` (`MarketDataInfo`: `quality`, `source`, `as_of`), parsed from the additive `marketData` field of the v1 response. It is `None` when the service sends no such field; a present but malformed block raises `UnexpectedResponse`. No other behaviour changes.

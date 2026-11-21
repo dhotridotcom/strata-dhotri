@@ -12,6 +12,7 @@ from strata_dhotri import (
     FxForward,
     FxLeg,
     FxSwap,
+    MarketDataInfo,
     Money,
     ServiceUnavailable,
     StrataClient,
@@ -133,6 +134,17 @@ def test_success_and_per_trade_failure_do_not_raise():
     assert response.by_id("bad") is bad
     with pytest.raises(KeyError):
         response.by_id("missing")
+    assert response.market_data == MarketDataInfo(
+        "SYNTHETIC",
+        "built-in example curves observed 2014-01-22 (LIBOR-era), re-dated by tenor; GBP/USD fixed at 1.61",
+        VALUATION_DATE,
+    )
+
+
+def test_market_data_is_none_when_the_additive_field_is_absent():
+    with client_for(reply(200, valid_body())) as client:
+        response = client.value_fx([forward()], valuation_date=VALUATION_DATE)
+    assert response.market_data is None
 
 
 def test_present_value_requires_exactly_one_entry():
@@ -192,6 +204,8 @@ def valid_body(**overrides):
     (200, valid_body(results=[{"id": "other", "values": {"PRESENT_VALUE": []}}])),
     (200, valid_body(results=[{"id": "t1", "values": {"PRESENT_VALUE": [{"currency": "GBP", "amount": 1.5}]}}])),
     (200, valid_body(results=[{"id": "t1"}])),
+    (200, valid_body(marketData={"quality": "SYNTHETIC"})),
+    (200, valid_body(marketData={"quality": "SYNTHETIC", "source": "s", "asOf": "soon"})),
     (400, "<html>"),
     (404, ""),
 ])

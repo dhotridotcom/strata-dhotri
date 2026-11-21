@@ -1,25 +1,24 @@
 # Current State
 
-Last materially updated: 2026-11-21 (market data deferred; MCP design opened)
+Last materially updated: 2026-11-21 (MCP v0 implemented on feature/mcp-v0, not yet pushed)
 
 ## Current phase
-MCP design (docs only), approved 2026-11-21 (D-029). Market data is deferred (D-028).
+MCP v0 implementation (issue #29), approved 2026-11-21 (D-031). Design is ADR 0004 (D-030). Market data is deferred (D-028).
 
 ## Current objective
-ADR 0004 decisions approved (D-030). Awaiting owner approval of an MCP implementation phase. No code yet.
+Client surfaces `marketData` quality; `clients/mcp` stdio server with one read-only `value_fx_trades` tool; tests; README. No service or contract change.
 
 ## Last meaningful milestone
-2026-11-21: market data v0 (rolled SYNTHETIC curves behind a snapshot interface, quality label in the v1 response) verified end to end on the combined branches: build and checkstyle clean, 14 service tests, live HTTP checks, 30 Python client tests. PR #26 (Boot pin) and PR #27 (v0) merged 2026-11-21; PR #25 (docs) merges after this commit; issue #24 closed.
-Earlier: 2026-11-12 `clients/python/` implemented per ADR 0002.
+2026-11-21: PRs #25, #26, #27 merged (market data v0 SYNTHETIC curves, Spring Boot pin to 3.5.16, ADR 0003/0004 and decisions). Verified end to end before merge: 14 service tests, live HTTP checks, 30 Python client tests.
 
 ## Next approved action
-Ask the owner to approve an MCP implementation phase (D-030 approved the design only).
+Implement on branch `feature/mcp-v0`, run tests, then ask before push/PR.
 
 ## Blocked by
-Owner approval of an MCP implementation phase.
+Nothing.
 
 ## Accepted decision references
-- D-001 (first slice); D-003..D-006 (HTTP+JSON, Spring Boot/Java 17, number handling, modules/service); D-010..D-012 (header + checkstyle copies, copied market data, push/PR); D-013, D-014 (landing PR, Python client direction); D-016..D-019 (client design, ADR 0002); D-020 (implementation phase approved); D-021..D-027 (market data); D-028 (market data deferred); D-029 (MCP design phase)
+- D-001 (first slice); D-003..D-006 (HTTP+JSON, Spring Boot/Java 17, number handling, modules/service); D-010..D-012 (header + checkstyle copies, copied market data, push/PR); D-013, D-014 (landing PR, Python client direction); D-016..D-019 (client design, ADR 0002); D-020 (implementation phase approved); D-021..D-027 (market data); D-028 (market data deferred); D-029..D-031 (MCP design, ADR 0004 approved, implementation phase)
 
 ## Important non-obvious findings
 - FACT: Maven multi-module build, `maven.compiler.release=8` (service module overrides to 17), CI on JDK 8/11/17/21 (`.circleci`). No `.github/workflows`.
