@@ -1,12 +1,9 @@
 name: python-client
 
 on:
+  # No path filter on pull_request: `test` is a required check for merging (native auto-merge),
+  # and a required check that never runs would block docs-only PRs.
   pull_request:
-    paths:
-      - "clients/python/**"
-      - "clients/mcp/**"
-      - "modules/service/**"
-      - ".github/workflows/python-client.yml"
   push:
     branches: [main]
     paths:
